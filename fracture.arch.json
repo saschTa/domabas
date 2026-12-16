@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "node": {
+    "id": "domabas",
+    "kind": "project",
+    "label": "Domabas",
+    "sources": [
+      "readme.md",
+      "architecture.md"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  }
+}

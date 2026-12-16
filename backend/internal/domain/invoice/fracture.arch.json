@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.invoice",
+    "kind": "domain",
+    "label": "Invoice classification and extraction",
+    "sources": [
+      "backend/internal/bootstrap/invoice/invoice_container.go",
+      "backend/internal/domain/invoice/models/invoice.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.document",
+      "side": "right"
+    },
+    "children": [
+      {
+        "id": "backend.invoice.model",
+        "kind": "type",
+        "label": "Invoice",
+        "sources": [
+          "backend/internal/domain/invoice/models/invoice.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.invoice.model.documentid",
+            "kind": "field",
+            "label": "DocumentID",
+            "sources": [
+              "backend/internal/domain/invoice/models/invoice.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.invoice.model.number",
+            "kind": "field",
+            "label": "Number",
+            "sources": [
+              "backend/internal/domain/invoice/models/invoice.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.invoice.model.totalgross",
+            "kind": "field",
+            "label": "TotalGross",
+            "sources": [
+              "backend/internal/domain/invoice/models/invoice.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.invoice.wiring",
+        "kind": "module",
+        "label": "Invoice construction",
+        "sources": [
+          "backend/internal/bootstrap/invoice/invoice_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.invoice.http",
+        "kind": "module",
+        "label": "Invoice routes and handlers",
+        "sources": [
+          "backend/internal/presentation/invoice/routes/invoice_routes.go",
+          "backend/internal/presentation/invoice/handlers/invoice_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.invoice.service",
+        "kind": "code",
+        "label": "InvoiceService",
+        "sources": [
+          "backend/internal/domain/invoice/services/invoice_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.invoice.repository",
+        "kind": "code",
+        "label": "InvoiceRepository",
+        "sources": [
+          "backend/internal/data/invoice/repos/invoice_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.invoice.sql",
+        "kind": "module",
+        "label": "Invoice persistence",
+        "sources": [
+          "backend/internal/data/invoice/datasources/invoice_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.invoice.classifier",
+        "kind": "code",
+        "label": "Invoice classifier",
+        "sources": [
+          "backend/internal/data/invoice/datasources/invoice_classifier_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.invoice.extractor",
+        "kind": "code",
+        "label": "Invoice extractor",
+        "sources": [
+          "backend/internal/data/invoice/datasources/invoice_extractor_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.invoice",
+      "relation": "uses-domain",
+      "to": "backend.identity",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice",
+      "relation": "uses-domain",
+      "to": "backend.document",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.wiring",
+      "relation": "imports",
+      "to": "backend.invoice.service",
+      "sources": [
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.wiring",
+      "relation": "imports",
+      "to": "backend.invoice.repository",
+      "sources": [
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/invoice/routes/invoice_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.http",
+      "relation": "calls",
+      "to": "backend.invoice.service",
+      "sources": [
+        "backend/internal/presentation/invoice/handlers/invoice_handler.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.service",
+      "relation": "calls",
+      "to": "backend.invoice.repository",
+      "sources": [
+        "backend/internal/domain/invoice/services/invoice_service.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.repository",
+      "relation": "calls",
+      "to": "backend.invoice.sql",
+      "sources": [
+        "backend/internal/data/invoice/repos/invoice_repository.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/invoice/datasources/invoice_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.sql",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/invoice/datasources/invoice_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.wiring",
+      "relation": "depends-on",
+      "to": "backend.invoice.classifier",
+      "sources": [
+        "backend/internal/bootstrap/invoice/invoice_container.go",
+        "backend/internal/data/invoice/datasources/invoice_classifier_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.classifier",
+      "relation": "calls",
+      "to": "backend.document.inference",
+      "sources": [
+        "backend/internal/data/invoice/datasources/invoice_classifier_data_source.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.wiring",
+      "relation": "depends-on",
+      "to": "backend.invoice.extractor",
+      "sources": [
+        "backend/internal/bootstrap/invoice/invoice_container.go",
+        "backend/internal/data/invoice/datasources/invoice_extractor_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.invoice.extractor",
+      "relation": "calls",
+      "to": "backend.document.inference",
+      "sources": [
+        "backend/internal/data/invoice/datasources/invoice_extractor_data_source.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/invoice/invoice_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

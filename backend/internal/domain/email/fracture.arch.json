@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.email",
+    "kind": "domain",
+    "label": "Mailbox polling and imports",
+    "sources": [
+      "backend/internal/bootstrap/email/email_container.go",
+      "backend/internal/domain/email/models/email.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.paperless",
+      "side": "right"
+    },
+    "children": [
+      {
+        "id": "backend.email.model",
+        "kind": "type",
+        "label": "EmailProvider",
+        "sources": [
+          "backend/internal/domain/email/models/email.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.email.model.ownerid",
+            "kind": "field",
+            "label": "OwnerID",
+            "sources": [
+              "backend/internal/domain/email/models/email.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.email.model.sourcegeneration",
+            "kind": "field",
+            "label": "SourceGeneration",
+            "sources": [
+              "backend/internal/domain/email/models/email.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.email.model.credentialversion",
+            "kind": "field",
+            "label": "CredentialVersion",
+            "sources": [
+              "backend/internal/domain/email/models/email.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.email.wiring",
+        "kind": "module",
+        "label": "Email construction",
+        "sources": [
+          "backend/internal/bootstrap/email/email_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.email.http",
+        "kind": "module",
+        "label": "Email routes and handlers",
+        "sources": [
+          "backend/internal/presentation/email/routes/email_routes.go",
+          "backend/internal/presentation/email/handlers/email_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.email.service",
+        "kind": "code",
+        "label": "EmailService",
+        "sources": [
+          "backend/internal/domain/email/services/email_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.email.repository",
+        "kind": "code",
+        "label": "EmailRepository",
+        "sources": [
+          "backend/internal/data/email/repos/email_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.email.sql",
+        "kind": "module",
+        "label": "Email persistence",
+        "sources": [
+          "backend/internal/data/email/datasources/email_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.email.provider",
+        "kind": "external",
+        "label": "Configured mailbox server",
+        "sources": [
+          "backend/internal/data/email/datasources/imap/email_imap_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.email.provider.api",
+            "kind": "api",
+            "label": "IMAP",
+            "sources": [
+              "backend/internal/data/email/datasources/imap/email_imap_data_source.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.email.imap",
+        "kind": "code",
+        "label": "IMAP transport",
+        "sources": [
+          "backend/internal/data/email/datasources/imap/email_imap_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.email.polling",
+        "kind": "code",
+        "label": "EmailPollingService",
+        "sources": [
+          "backend/internal/domain/email/services/email_polling_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.email",
+      "relation": "uses-domain",
+      "to": "backend.identity",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email",
+      "relation": "uses-domain",
+      "to": "backend.scheduler",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email",
+      "relation": "uses-domain",
+      "to": "backend.document",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.wiring",
+      "relation": "imports",
+      "to": "backend.email.service",
+      "sources": [
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.wiring",
+      "relation": "imports",
+      "to": "backend.email.repository",
+      "sources": [
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/email/routes/email_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/email/email_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.http",
+      "relation": "calls",
+      "to": "backend.email.service",
+      "sources": [
+        "backend/internal/presentation/email/handlers/email_handler.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.service",
+      "relation": "calls",
+      "to": "backend.email.repository",
+      "sources": [
+        "backend/internal/domain/email/services/email_service.go",
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.repository",
+      "relation": "calls",
+      "to": "backend.email.sql",
+      "sources": [
+        "backend/internal/data/email/repos/email_repository.go",
+        "backend/internal/bootstrap/email/email_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/email/datasources/email_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.sql",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/email/datasources/email_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.provider",
+      "relation": "exposes-api",
+      "to": "backend.email.provider.api",
+      "sources": [
+        "backend/internal/data/email/datasources/imap/email_imap_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.wiring",
+      "relation": "depends-on",
+      "to": "backend.email.imap",
+      "sources": [
+        "backend/internal/bootstrap/email/email_container.go",
+        "backend/internal/data/email/datasources/imap/email_imap_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.imap",
+      "relation": "calls-api",
+      "to": "backend.email.provider.api",
+      "sources": [
+        "backend/internal/data/email/datasources/imap/email_imap_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.wiring",
+      "relation": "depends-on",
+      "to": "backend.email.polling",
+      "sources": [
+        "backend/internal/bootstrap/email/email_container.go",
+        "backend/internal/domain/email/services/email_polling_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.email.polling",
+      "relation": "calls",
+      "to": "backend.document.import",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/email/email_container.go",
+        "backend/internal/domain/email/services/email_polling_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

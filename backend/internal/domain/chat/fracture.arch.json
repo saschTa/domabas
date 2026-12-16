@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.chat",
+    "kind": "domain",
+    "label": "Conversations and tool execution",
+    "sources": [
+      "backend/internal/bootstrap/chat/chat_container.go",
+      "backend/internal/domain/chat/models/chat.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.document",
+      "side": "above"
+    },
+    "children": [
+      {
+        "id": "backend.chat.model",
+        "kind": "type",
+        "label": "ChatConversation",
+        "sources": [
+          "backend/internal/domain/chat/models/chat.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.chat.model.id",
+            "kind": "field",
+            "label": "ID",
+            "sources": [
+              "backend/internal/domain/chat/models/chat.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.chat.model.activeturnid",
+            "kind": "field",
+            "label": "ActiveTurnID",
+            "sources": [
+              "backend/internal/domain/chat/models/chat.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.chat.wiring",
+        "kind": "module",
+        "label": "Chat construction",
+        "sources": [
+          "backend/internal/bootstrap/chat/chat_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.chat.http",
+        "kind": "module",
+        "label": "Chat routes and handlers",
+        "sources": [
+          "backend/internal/presentation/chat/routes/chat_routes.go",
+          "backend/internal/presentation/chat/handlers/chat_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.chat.service",
+        "kind": "code",
+        "label": "ChatService",
+        "sources": [
+          "backend/internal/domain/chat/services/chat_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.chat.repository",
+        "kind": "code",
+        "label": "ChatRepository",
+        "sources": [
+          "backend/internal/data/chat/repos/chat_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.chat.sql",
+        "kind": "module",
+        "label": "Chat persistence",
+        "sources": [
+          "backend/internal/data/chat/datasources/chat_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.chat.execution",
+        "kind": "code",
+        "label": "ChatExecutionService",
+        "sources": [
+          "backend/internal/domain/chat/services/chat_execution_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.chat.client",
+        "kind": "code",
+        "label": "Chat provider client",
+        "sources": [
+          "backend/internal/data/chat/datasources/provider/chat_provider_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.chat",
+      "relation": "uses-domain",
+      "to": "backend.identity",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/chat/chat_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat",
+      "relation": "uses-domain",
+      "to": "backend.scheduler",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/chat/chat_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.wiring",
+      "relation": "imports",
+      "to": "backend.chat.service",
+      "sources": [
+        "backend/internal/bootstrap/chat/chat_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.wiring",
+      "relation": "imports",
+      "to": "backend.chat.repository",
+      "sources": [
+        "backend/internal/bootstrap/chat/chat_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/chat/routes/chat_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/chat/chat_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.http",
+      "relation": "calls",
+      "to": "backend.chat.service",
+      "sources": [
+        "backend/internal/presentation/chat/handlers/chat_handler.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/chat/chat_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.service",
+      "relation": "calls",
+      "to": "backend.chat.repository",
+      "sources": [
+        "backend/internal/domain/chat/services/chat_service.go",
+        "backend/internal/bootstrap/chat/chat_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.repository",
+      "relation": "calls",
+      "to": "backend.chat.sql",
+      "sources": [
+        "backend/internal/data/chat/repos/chat_repository.go",
+        "backend/internal/bootstrap/chat/chat_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/chat/datasources/chat_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.sql",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/chat/datasources/chat_conversations.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.wiring",
+      "relation": "depends-on",
+      "to": "backend.chat.execution",
+      "sources": [
+        "backend/internal/bootstrap/chat/chat_container.go",
+        "backend/internal/domain/chat/services/chat_execution_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.wiring",
+      "relation": "depends-on",
+      "to": "backend.chat.client",
+      "sources": [
+        "backend/internal/bootstrap/chat/chat_container.go",
+        "backend/internal/data/chat/datasources/provider/chat_provider_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.client",
+      "relation": "calls-api",
+      "to": "backend.document.provider.api",
+      "sources": [
+        "backend/internal/data/chat/datasources/provider/chat_provider_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat.execution",
+      "relation": "calls",
+      "to": "backend.chat.client",
+      "sources": [
+        "backend/internal/bootstrap/chat/chat_container.go",
+        "backend/internal/domain/chat/services/chat_execution_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

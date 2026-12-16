@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "extends": "domabas",
+  "node": {
+    "id": "processor",
+    "kind": "domain",
+    "label": "Private document processor",
+    "sources": [
+      "backend/cmd/document-processor/main.go",
+      "backend/internal/bootstrap/document/document_processor_container.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend",
+      "side": "right"
+    },
+    "children": [
+      {
+        "id": "processor.server",
+        "kind": "code",
+        "label": "Processor HTTP server and worker entry point",
+        "sources": [
+          "backend/cmd/document-processor/main.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "processor.api",
+        "kind": "api",
+        "label": "Private extraction, unlock, embedding, thumbnail and readiness routes",
+        "sources": [
+          "backend/internal/presentation/document/handlers/processor/document_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "place": {
+          "anchor": "processor.server",
+          "side": "right"
+        }
+      },
+      {
+        "id": "processor.config",
+        "kind": "type",
+        "label": "DocumentProcessorConfig",
+        "sources": [
+          "backend/internal/bootstrap/document/document_processor_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "processor.config.modelcacheroot",
+            "kind": "field",
+            "label": "ModelCacheRoot",
+            "sources": [
+              "backend/internal/bootstrap/document/document_processor_container.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "processor.config.embeddingmodelpath",
+            "kind": "field",
+            "label": "EmbeddingModelPath",
+            "sources": [
+              "backend/internal/bootstrap/document/document_processor_container.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "processor.config.embeddingurl",
+            "kind": "field",
+            "label": "EmbeddingURL",
+            "sources": [
+              "backend/internal/bootstrap/document/document_processor_container.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "processor.config.embeddingqueuesize",
+            "kind": "field",
+            "label": "EmbeddingQueueSize",
+            "sources": [
+              "backend/internal/bootstrap/document/document_processor_container.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "processor.local",
+        "kind": "type",
+        "label": "LocalDocumentProcessorDataSource",
+        "description": "Separate admission slots bound extraction and embedding concurrency.",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "place": {
+          "anchor": "processor.server",
+          "side": "below"
+        }
+      },
+      {
+        "id": "processor.worker",
+        "kind": "code",
+        "label": "Extraction subprocess",
+        "sources": [
+          "backend/cmd/document-processor/main.go",
+          "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "place": {
+          "anchor": "processor.local",
+          "side": "below"
+        }
+      },
+      {
+        "id": "processor.extract",
+        "kind": "module",
+        "label": "Native text and image OCR",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/document_extract.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "processor.pdf",
+        "kind": "module",
+        "label": "PDFium WebAssembly rendering",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/document_pdf.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "processor.preview",
+        "kind": "code",
+        "label": "DocumentFileExtractor.RenderThumbnail",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/document_thumbnail.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "processor.unlock",
+        "kind": "code",
+        "label": "PDF unlocking",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/document_unlock.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "processor.llama",
+        "kind": "type",
+        "label": "LlamaEmbeddingDataSource",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/llama_embedding_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "place": {
+          "anchor": "processor.local",
+          "side": "right"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "processor.server",
+      "relation": "exposes-api",
+      "to": "processor.api",
+      "sources": [
+        "backend/cmd/document-processor/main.go",
+        "backend/internal/bootstrap/document/document_processor_container.go",
+        "backend/internal/presentation/document/handlers/processor/document_handler.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.server",
+      "relation": "runs-in",
+      "to": "infra.processor",
+      "sources": [
+        "backend/cmd/document-processor/main.go",
+        "infra/document-processor/Dockerfile"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.server",
+      "relation": "calls",
+      "to": "processor.local",
+      "sources": [
+        "backend/internal/bootstrap/document/document_processor_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.local",
+      "relation": "calls",
+      "to": "processor.worker",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
+        "backend/cmd/document-processor/main.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.worker",
+      "relation": "runs-in",
+      "to": "infra.processor",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
+        "infra/document-processor/Dockerfile"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.worker",
+      "relation": "calls",
+      "to": "processor.extract",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
+        "backend/internal/data/document/datasources/processor/document_extract.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.extract",
+      "relation": "calls",
+      "to": "infra.tesseract",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/document_extract.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.extract",
+      "relation": "calls",
+      "to": "processor.pdf",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/document_extract.go",
+        "backend/internal/data/document/datasources/processor/document_pdf.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.local",
+      "relation": "calls",
+      "to": "processor.llama",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.llama",
+      "relation": "calls-api",
+      "to": "infra.embedding-api",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/llama_embedding_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.worker",
+      "relation": "calls",
+      "to": "processor.preview",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
+        "backend/internal/data/document/datasources/processor/document_thumbnail_transport.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.worker",
+      "relation": "calls",
+      "to": "processor.unlock",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
+        "backend/internal/data/document/datasources/processor/document_unlock.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

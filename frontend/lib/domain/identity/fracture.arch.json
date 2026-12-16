@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.identity",
+    "kind": "domain",
+    "label": "Sign-in and library membership",
+    "sources": [
+      "frontend/lib/domain/identity/models/identity.dart",
+      "frontend/lib/presentation/identity/cubits/session_cubit.dart",
+      "frontend/lib/data/identity/repos/remote_identity_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.identity.state",
+        "kind": "type",
+        "label": "SessionCubit",
+        "sources": [
+          "frontend/lib/presentation/identity/cubits/session_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.port",
+        "kind": "type",
+        "label": "AuthRepository",
+        "sources": [
+          "frontend/lib/domain/identity/interfaces/identity_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.identity.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.model",
+        "kind": "type",
+        "label": "Identity",
+        "sources": [
+          "frontend/lib/domain/identity/models/identity.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.identity.model.userid",
+            "kind": "field",
+            "label": "userId",
+            "sources": [
+              "frontend/lib/domain/identity/models/identity.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.identity.model.accountid",
+            "kind": "field",
+            "label": "accountId",
+            "sources": [
+              "frontend/lib/domain/identity/models/identity.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.identity.model.role",
+            "kind": "field",
+            "label": "role",
+            "sources": [
+              "frontend/lib/domain/identity/models/identity.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.identity.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.repository",
+        "kind": "type",
+        "label": "RemoteIdentityRepository",
+        "sources": [
+          "frontend/lib/data/identity/repos/remote_identity_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.identity.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.source",
+        "kind": "type",
+        "label": "IdentityRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/identity/datasources/identity_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.identity.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.web",
+        "kind": "type",
+        "label": "WebSessionMarkerDataSource",
+        "sources": [
+          "frontend/lib/data/identity/datasources/session_store_web_source.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.web.storage",
+        "kind": "datastore",
+        "label": "Browser localStorage session marker",
+        "sources": [
+          "frontend/lib/data/identity/datasources/session_store_web_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.identity.web",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.native",
+        "kind": "type",
+        "label": "SecureSessionDataSource",
+        "sources": [
+          "frontend/lib/data/identity/datasources/session_store_secure_source.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.identity.native.storage",
+        "kind": "datastore",
+        "label": "Native secure token storage",
+        "sources": [
+          "frontend/lib/data/identity/datasources/session_store_secure_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.identity.native",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.document",
+      "side": "above"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.identity.state",
+      "relation": "imports",
+      "to": "frontend.identity.port",
+      "sources": [
+        "frontend/lib/presentation/identity/cubits/session_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.identity.repository",
+      "relation": "imports",
+      "to": "frontend.identity.port",
+      "sources": [
+        "frontend/lib/data/identity/repos/remote_identity_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.identity.repository",
+      "relation": "calls",
+      "to": "frontend.identity.source",
+      "sources": [
+        "frontend/lib/data/identity/repos/remote_identity_repository.dart",
+        "frontend/lib/data/identity/datasources/identity_remote_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.identity.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.identity.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/identity/datasources/identity_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.identity.state",
+      "sources": [
+        "frontend/lib/app/domabas_app.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.identity.web",
+      "relation": "reads-from",
+      "to": "frontend.identity.web.storage",
+      "sources": [
+        "frontend/lib/data/identity/datasources/session_store_web_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.identity.web",
+      "relation": "writes-to",
+      "to": "frontend.identity.web.storage",
+      "sources": [
+        "frontend/lib/data/identity/datasources/session_store_web_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.identity.web",
+      "sources": [
+        "frontend/lib/app/persistent_session_store_web.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.identity.native",
+      "relation": "reads-from",
+      "to": "frontend.identity.native.storage",
+      "sources": [
+        "frontend/lib/data/identity/datasources/session_store_secure_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.identity.native",
+      "relation": "writes-to",
+      "to": "frontend.identity.native.storage",
+      "sources": [
+        "frontend/lib/data/identity/datasources/session_store_secure_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.identity.native",
+      "sources": [
+        "frontend/lib/app/persistent_session_store_native.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

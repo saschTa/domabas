@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.http",
+    "kind": "module",
+    "label": "HTTP routing and access checks",
+    "sources": [
+      "backend/internal/presentation/httpapi/http_router.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.server",
+      "side": "left"
+    },
+    "children": [
+      {
+        "id": "backend.http.strict",
+        "kind": "module",
+        "label": "Generated Go types and strict server",
+        "sources": [
+          "backend/internal/presentation/httpapi/contract/api.gen.go",
+          "backend/internal/presentation/httpapi/contract/generate.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.http.guard",
+        "kind": "type",
+        "label": "HTTPIdentityGuard",
+        "sources": [
+          "backend/internal/presentation/httpapi/transport/http_guard.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.http.handlers",
+        "kind": "type",
+        "label": "HTTPHandler",
+        "sources": [
+          "backend/internal/presentation/httpapi/http_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.http.strict",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http.strict",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/contract/generate.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.http.guard",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http.guard",
+      "relation": "calls",
+      "to": "backend.identity.service",
+      "sources": [
+        "backend/internal/presentation/httpapi/transport/http_guard.go",
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.identity.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.document.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.scheduler.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.invoice.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.paperless.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.email.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.chat.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http",
+      "relation": "imports",
+      "to": "backend.realtime.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

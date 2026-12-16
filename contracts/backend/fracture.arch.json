@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "extends": "domabas",
+  "node": {
+    "id": "contract",
+    "kind": "domain",
+    "label": "Public HTTP contract",
+    "sources": [
+      "contracts/backend/openapi.yaml"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend",
+      "side": "left"
+    },
+    "children": [
+      {
+        "id": "contract.http",
+        "kind": "api",
+        "label": "Domabas HTTP API v0.5.0",
+        "description": "Protected requests use bearer tokens. Browser session restoration can use an HttpOnly cookie.",
+        "sources": [
+          "contracts/backend/openapi.yaml"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "contract.document",
+            "kind": "type",
+            "label": "Document",
+            "sources": [
+              "contracts/backend/openapi.yaml"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            },
+            "children": [
+              {
+                "id": "contract.document.id",
+                "kind": "field",
+                "label": "id (UUID)",
+                "sources": [
+                  "contracts/backend/openapi.yaml"
+                ],
+                "work": {
+                  "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+                  "change": "add",
+                  "status": "done"
+                }
+              },
+              {
+                "id": "contract.document.title",
+                "kind": "field",
+                "label": "title",
+                "sources": [
+                  "contracts/backend/openapi.yaml"
+                ],
+                "work": {
+                  "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+                  "change": "add",
+                  "status": "done"
+                }
+              },
+              {
+                "id": "contract.document.description",
+                "kind": "field",
+                "label": "description",
+                "sources": [
+                  "contracts/backend/openapi.yaml"
+                ],
+                "work": {
+                  "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+                  "change": "add",
+                  "status": "done"
+                }
+              },
+              {
+                "id": "contract.document.createdat",
+                "kind": "field",
+                "label": "createdAt (date-time)",
+                "sources": [
+                  "contracts/backend/openapi.yaml"
+                ],
+                "work": {
+                  "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+                  "change": "add",
+                  "status": "done"
+                }
+              }
+            ]
+          },
+          {
+            "id": "contract.live",
+            "kind": "api",
+            "label": "WebSocket upgrade at /api/v1/realtime",
+            "sources": [
+              "contracts/backend/openapi.yaml"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "contract.probes",
+            "kind": "api",
+            "label": "Liveness and readiness at /healthz and /readyz",
+            "sources": [
+              "contracts/backend/openapi.yaml"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.realtime.http",
+      "relation": "exposes-api",
+      "to": "contract.live",
+      "sources": [
+        "contracts/backend/openapi.yaml",
+        "backend/internal/presentation/httpapi/http_router.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.server",
+      "relation": "exposes-api",
+      "to": "contract.probes",
+      "sources": [
+        "contracts/backend/openapi.yaml",
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.realtime.source",
+      "relation": "calls-api",
+      "to": "contract.live",
+      "sources": [
+        "contracts/backend/openapi.yaml",
+        "frontend/lib/data/realtime/datasources/realtime_websocket_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

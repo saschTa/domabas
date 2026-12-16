@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.postgres",
+    "kind": "module",
+    "label": "PostgreSQL access and migrations",
+    "sources": [
+      "backend/internal/data/postgres/postgres_data_source.go",
+      "backend/internal/data/postgres/postgres_migrations.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.jobs",
+      "side": "below"
+    },
+    "children": [
+      {
+        "id": "backend.postgres.pool",
+        "kind": "type",
+        "label": "PostgresDataSource with pgxpool",
+        "sources": [
+          "backend/internal/data/postgres/postgres_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.postgres.tx",
+        "kind": "type",
+        "label": "PostgresDatabase transaction boundary",
+        "sources": [
+          "backend/internal/data/postgres/postgres_database.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.postgres.migrate",
+        "kind": "code",
+        "label": "Embedded SQL migrations and history checks",
+        "sources": [
+          "backend/internal/data/postgres/postgres_migrations.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.postgres.migrate",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/postgres/postgres_migrations.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.postgres.migrate",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/postgres/postgres_migrations.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.postgres.tx",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/postgres/postgres_database.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

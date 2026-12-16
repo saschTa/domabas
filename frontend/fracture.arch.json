@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "extends": "domabas",
+  "node": {
+    "id": "frontend",
+    "kind": "domain",
+    "label": "Flutter client",
+    "sources": [
+      "frontend/lib/main.dart",
+      "frontend/pubspec.yaml",
+      "docs/arch/frontend/index.md"
+    ],
+    "children": [
+      {
+        "id": "frontend.app",
+        "kind": "module",
+        "label": "App composition and session lifetime",
+        "sources": [
+          "frontend/lib/main.dart",
+          "frontend/lib/app/app_dependencies.dart",
+          "frontend/lib/app/domabas_app.dart",
+          "frontend/lib/app/account_workspace.dart",
+          "frontend/lib/app/native_server_app.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.app.scope",
+            "kind": "type",
+            "label": "AuthenticatedDependencies",
+            "sources": [
+              "frontend/lib/app/app_dependencies.dart"
+            ],
+            "children": [
+              {
+                "id": "frontend.app.scope.identity",
+                "kind": "field",
+                "label": "identity",
+                "sources": [
+                  "frontend/lib/app/app_dependencies.dart"
+                ],
+                "work": {
+                  "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+                  "change": "add",
+                  "status": "done"
+                }
+              },
+              {
+                "id": "frontend.app.scope.documents",
+                "kind": "field",
+                "label": "documents",
+                "sources": [
+                  "frontend/lib/app/app_dependencies.dart"
+                ],
+                "work": {
+                  "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+                  "change": "add",
+                  "status": "done"
+                }
+              },
+              {
+                "id": "frontend.app.scope.realtime",
+                "kind": "field",
+                "label": "realtime",
+                "sources": [
+                  "frontend/lib/app/app_dependencies.dart"
+                ],
+                "work": {
+                  "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+                  "change": "add",
+                  "status": "done"
+                }
+              }
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.app.session",
+            "kind": "type",
+            "label": "SessionClient",
+            "sources": [
+              "frontend/lib/app/session_client.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.app.limit",
+            "kind": "type",
+            "label": "LimitedResponseClient",
+            "sources": [
+              "frontend/lib/app/limited_response_client.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.app.workspace",
+            "kind": "type",
+            "label": "AccountWorkspace",
+            "sources": [
+              "frontend/lib/app/account_workspace.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.identity",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.client",
+        "kind": "module",
+        "label": "Generated Dart API client",
+        "sources": [
+          "frontend/packages/domabas_api/lib/api_client.dart",
+          "frontend/packages/domabas_api/lib/api.dart"
+        ],
+        "place": {
+          "anchor": "frontend.app",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.ui",
+        "kind": "module",
+        "label": "Shared presenters and Glacier components",
+        "sources": [
+          "frontend/lib/ui/domabas_ui.dart",
+          "frontend/lib/ui/glacier.dart"
+        ],
+        "place": {
+          "anchor": "frontend.app",
+          "side": "left"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.catalog",
+        "kind": "code",
+        "label": "Widgetbook catalog",
+        "sources": [
+          "frontend/widgetbook/lib/main.dart"
+        ],
+        "place": {
+          "anchor": "frontend.ui",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.browser",
+        "kind": "runtime",
+        "label": "Web browser",
+        "sources": [
+          "frontend/lib/main.dart",
+          "frontend/lib/app/http_client_browser.dart",
+          "docs/arch/frontend/index.md"
+        ],
+        "place": {
+          "anchor": "frontend.app",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.native",
+        "kind": "runtime",
+        "label": "Android, iOS, Linux, macOS and Windows",
+        "sources": [
+          "frontend/lib/main.dart",
+          "frontend/lib/app/http_client_native.dart",
+          "docs/arch/frontend/index.md"
+        ],
+        "place": {
+          "anchor": "frontend.browser",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "contract",
+      "side": "left"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend",
+      "relation": "uses-domain",
+      "to": "backend",
+      "sources": [
+        "docs/arch/frontend/index.md",
+        "architecture.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.client",
+      "relation": "calls-api",
+      "to": "contract.http",
+      "sources": [
+        "frontend/packages/domabas_api/lib/api_client.dart",
+        "docs/arch/frontend/index.md",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "runs-in",
+      "to": "frontend.browser",
+      "sources": [
+        "frontend/lib/main.dart",
+        "docs/arch/frontend/index.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "runs-in",
+      "to": "frontend.native",
+      "sources": [
+        "frontend/lib/main.dart",
+        "docs/arch/frontend/index.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.browser",
+      "relation": "connects-to",
+      "to": "infra.web",
+      "sources": [
+        "architecture.md",
+        "infra/nginx/default.conf"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app.workspace",
+      "relation": "imports",
+      "to": "frontend.ui",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.catalog",
+      "relation": "imports",
+      "to": "frontend.ui",
+      "sources": [
+        "frontend/widgetbook/lib/main.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.app.session",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.app.limit",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

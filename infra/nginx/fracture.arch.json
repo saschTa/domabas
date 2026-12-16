@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "extends": "infra",
+  "node": {
+    "id": "infra.web",
+    "kind": "runtime",
+    "label": "nginx web server",
+    "sources": [
+      "compose.yaml",
+      "infra/nginx/default.conf",
+      "frontend/Dockerfile"
+    ],
+    "place": {
+      "anchor": "infra.backend",
+      "side": "left"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "children": [
+      {
+        "id": "infra.proxy",
+        "kind": "module",
+        "label": "HTTP and WebSocket reverse proxy",
+        "sources": [
+          "infra/nginx/default.conf"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.assets",
+        "kind": "resource",
+        "label": "Flutter web release bundle",
+        "sources": [
+          "frontend/Dockerfile"
+        ],
+        "place": {
+          "anchor": "infra.proxy",
+          "side": "left"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "infra.web",
+      "relation": "connects-to",
+      "to": "infra.backend",
+      "sources": [
+        "infra/nginx/default.conf",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.proxy",
+      "relation": "runs-in",
+      "to": "infra.web",
+      "sources": [
+        "infra/nginx/default.conf",
+        "frontend/Dockerfile"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

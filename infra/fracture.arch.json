@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "extends": "domabas",
+  "node": {
+    "id": "infra",
+    "kind": "infrastructure",
+    "label": "Docker Compose deployment",
+    "sources": [
+      "compose.yaml",
+      "compose.quickstart.yaml"
+    ],
+    "place": {
+      "anchor": "backend",
+      "side": "below"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "children": [
+      {
+        "id": "infra.backend",
+        "kind": "runtime",
+        "label": "Go API and embedded workers",
+        "sources": [
+          "compose.yaml",
+          "backend/Dockerfile"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.postgres",
+        "kind": "runtime",
+        "label": "PostgreSQL 18 with pgvector 0.8.6",
+        "sources": [
+          "compose.yaml"
+        ],
+        "place": {
+          "anchor": "infra.backend",
+          "side": "below"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.db",
+        "kind": "datastore",
+        "label": "Application database",
+        "sources": [
+          "compose.yaml",
+          "docs/arch/backend/postgresql.md"
+        ],
+        "place": {
+          "anchor": "infra.postgres",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.storage",
+        "kind": "resource",
+        "label": "Persistent volumes",
+        "sources": [
+          "compose.yaml",
+          "docs/arch/backend/postgresql.md"
+        ],
+        "place": {
+          "anchor": "infra.db",
+          "side": "below"
+        },
+        "children": [
+          {
+            "id": "infra.data",
+            "kind": "datastore",
+            "label": "PostgreSQL data directory",
+            "sources": [
+              "compose.yaml"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "infra.ingestion",
+            "kind": "datastore",
+            "label": "Staged uploads",
+            "sources": [
+              "compose.yaml"
+            ],
+            "place": {
+              "anchor": "infra.data",
+              "side": "right"
+            },
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "infra.files",
+            "kind": "datastore",
+            "label": "Document storage",
+            "sources": [
+              "compose.yaml"
+            ],
+            "place": {
+              "anchor": "infra.ingestion",
+              "side": "right"
+            },
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "infra.keys",
+            "kind": "datastore",
+            "label": "Credential keys",
+            "sources": [
+              "compose.yaml"
+            ],
+            "place": {
+              "anchor": "infra.files",
+              "side": "right"
+            },
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "infra.ocr",
+            "kind": "datastore",
+            "label": "Tesseract model cache",
+            "sources": [
+              "compose.yaml"
+            ],
+            "place": {
+              "anchor": "infra.files",
+              "side": "below"
+            },
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "infra.model",
+            "kind": "datastore",
+            "label": "Nomic Embed Text v1.5 GGUF",
+            "sources": [
+              "compose.yaml",
+              "infra/init/embedding-model.ts"
+            ],
+            "place": {
+              "anchor": "infra.ocr",
+              "side": "right"
+            },
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.embeddings",
+        "kind": "runtime",
+        "label": "Embeddings service",
+        "sources": [
+          "compose.yaml",
+          "compose.vulkan.yaml"
+        ],
+        "place": {
+          "anchor": "infra.processor",
+          "side": "right"
+        },
+        "children": [
+          {
+            "id": "infra.llama",
+            "kind": "code",
+            "label": "llama.cpp server",
+            "sources": [
+              "compose.yaml"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "infra.embedding-api",
+            "kind": "api",
+            "label": "POST /v1/embeddings",
+            "sources": [
+              "compose.yaml",
+              "backend/internal/data/document/datasources/processor/llama_embedding_data_source.go"
+            ],
+            "place": {
+              "anchor": "infra.llama",
+              "side": "right"
+            },
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "infra.vulkan",
+            "kind": "resource",
+            "label": "Optional Vulkan render device",
+            "sources": [
+              "compose.vulkan.yaml"
+            ],
+            "place": {
+              "anchor": "infra.llama",
+              "side": "below"
+            },
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.backend",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.postgres",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.web",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.processor",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.embeddings",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.database-init",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.model-init",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra",
+      "relation": "provisions",
+      "to": "infra.storage",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.storage",
+      "relation": "provisions",
+      "to": "infra.data",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.storage",
+      "relation": "provisions",
+      "to": "infra.ingestion",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.storage",
+      "relation": "provisions",
+      "to": "infra.files",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.storage",
+      "relation": "provisions",
+      "to": "infra.keys",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.storage",
+      "relation": "provisions",
+      "to": "infra.ocr",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.storage",
+      "relation": "provisions",
+      "to": "infra.model",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "connects-to",
+      "to": "infra.postgres",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "connects-to",
+      "to": "infra.processor",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "depends-on",
+      "to": "infra.database-init",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "reads-from",
+      "to": "infra.ingestion",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "writes-to",
+      "to": "infra.ingestion",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "reads-from",
+      "to": "infra.files",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "writes-to",
+      "to": "infra.files",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "reads-from",
+      "to": "infra.keys",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.backend",
+      "relation": "writes-to",
+      "to": "infra.keys",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.postgres",
+      "relation": "reads-from",
+      "to": "infra.data",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.postgres",
+      "relation": "writes-to",
+      "to": "infra.data",
+      "sources": [
+        "compose.yaml",
+        "docs/arch/backend/postgresql.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.llama",
+      "relation": "runs-in",
+      "to": "infra.embeddings",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.llama",
+      "relation": "exposes-api",
+      "to": "infra.embedding-api",
+      "sources": [
+        "compose.yaml",
+        "backend/internal/data/document/datasources/processor/llama_embedding_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.embeddings",
+      "relation": "reads-from",
+      "to": "infra.model",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.embeddings",
+      "relation": "depends-on",
+      "to": "infra.model-init",
+      "sources": [
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

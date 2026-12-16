@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.scanner",
+    "kind": "domain",
+    "label": "Mobile capture and scan drafts",
+    "sources": [
+      "frontend/lib/domain/scanner/models/scan.dart",
+      "frontend/lib/presentation/scanner/cubits/scanner_cubit.dart",
+      "frontend/lib/data/scanner/repos/local_scan_draft_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.scanner.state",
+        "kind": "type",
+        "label": "ScannerCubit",
+        "sources": [
+          "frontend/lib/presentation/scanner/cubits/scanner_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.scanner.port",
+        "kind": "type",
+        "label": "ScanDraftRepository",
+        "sources": [
+          "frontend/lib/domain/scanner/interfaces/scan_draft_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.scanner.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.scanner.model",
+        "kind": "type",
+        "label": "ScanCorners",
+        "sources": [
+          "frontend/lib/domain/scanner/models/scan.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.scanner.model.points",
+            "kind": "field",
+            "label": "points",
+            "sources": [
+              "frontend/lib/domain/scanner/models/scan.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.scanner.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.scanner.repository",
+        "kind": "type",
+        "label": "LocalScanDraftRepository",
+        "sources": [
+          "frontend/lib/data/scanner/repos/local_scan_draft_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.scanner.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.scanner.source",
+        "kind": "type",
+        "label": "ScanDraftStore",
+        "sources": [
+          "frontend/lib/data/scanner/datasources/scan_draft_store.dart"
+        ],
+        "place": {
+          "anchor": "frontend.scanner.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.scanner.upload",
+        "kind": "type",
+        "label": "ScannerDocumentUploadAdapter",
+        "sources": [
+          "frontend/lib/app/scanner_document_upload_adapter.dart"
+        ],
+        "place": {
+          "anchor": "frontend.scanner.source",
+          "side": "below"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.document",
+      "side": "left"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.scanner.state",
+      "relation": "imports",
+      "to": "frontend.scanner.port",
+      "sources": [
+        "frontend/lib/presentation/scanner/cubits/scanner_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.scanner.repository",
+      "relation": "imports",
+      "to": "frontend.scanner.port",
+      "sources": [
+        "frontend/lib/data/scanner/repos/local_scan_draft_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.scanner.repository",
+      "relation": "calls",
+      "to": "frontend.scanner.source",
+      "sources": [
+        "frontend/lib/data/scanner/repos/local_scan_draft_repository.dart",
+        "frontend/lib/data/scanner/datasources/scan_draft_store.dart",
+        "frontend/lib/app/scanner_runtime_native.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.scanner.repository",
+      "sources": [
+        "frontend/lib/app/scanner_runtime_native.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.scanner",
+      "relation": "uses-domain",
+      "to": "frontend.document",
+      "sources": [
+        "frontend/lib/domain/scanner/models/scan.dart",
+        "frontend/lib/app/scanner_document_upload_adapter.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.scanner.state",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.scanner.upload",
+      "relation": "calls",
+      "to": "frontend.document.upload",
+      "sources": [
+        "frontend/lib/app/scanner_document_upload_adapter.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

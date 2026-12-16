@@ -1,0 +1,738 @@
+{
+  "version": 1,
+  "extends": "domabas",
+  "node": {
+    "id": "tooling",
+    "kind": "domain",
+    "label": "Development, verification and release",
+    "sources": [
+      "Taskfile.yml",
+      "package.json",
+      "scripts/README.md"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "contract",
+      "side": "above"
+    },
+    "children": [
+      {
+        "id": "tooling.task",
+        "kind": "module",
+        "label": "Go Task command definitions",
+        "sources": [
+          "Taskfile.yml"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.bun",
+        "kind": "runtime",
+        "label": "Bun 1.4.2",
+        "sources": [
+          "package.json",
+          ".bun-version"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.ci",
+        "kind": "infrastructure",
+        "label": "GitHub Actions",
+        "sources": [
+          ".github/workflows/ci.yml"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.shared",
+        "kind": "module",
+        "label": "Process ownership and cleanup",
+        "sources": [
+          "scripts/shared/runtime.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.dev",
+        "kind": "code",
+        "label": "Local services and hot reload",
+        "sources": [
+          "scripts/development/dev.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.generate",
+        "kind": "code",
+        "label": "Dart API generation",
+        "sources": [
+          "scripts/generation/generate-client.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.jet",
+        "kind": "code",
+        "label": "Jet database generation",
+        "sources": [
+          "scripts/generation/generate-database.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.tests",
+        "kind": "code",
+        "label": "Browser and service end-to-end harness",
+        "sources": [
+          "scripts/testing/e2e.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.database",
+        "kind": "code",
+        "label": "Disposable database test harness",
+        "sources": [
+          "scripts/testing/backend-database-tests.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.smoke",
+        "kind": "code",
+        "label": "Compose smoke suite",
+        "sources": [
+          "scripts/testing/compose-smoke.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.select",
+        "kind": "code",
+        "label": "CI suite selection",
+        "sources": [
+          "scripts/ci/select-suites.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.release",
+        "kind": "code",
+        "label": "Release artifacts",
+        "sources": [
+          "scripts/release/release.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.security",
+        "kind": "code",
+        "label": "Dependency scanning",
+        "sources": [
+          "scripts/security/scan-dependencies.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.diagnostics",
+        "kind": "code",
+        "label": "Memory diagnostics",
+        "sources": [
+          "scripts/diagnostics/memory.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.compose",
+        "kind": "module",
+        "label": "Compose lifecycle",
+        "sources": [
+          "scripts/development/compose.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "tooling.go",
+        "kind": "code",
+        "label": "oapi-codegen server generation",
+        "sources": [
+          "backend/internal/presentation/httpapi/contract/generate.go",
+          "contracts/backend/oapi-codegen.yaml"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "tooling.ci",
+      "relation": "depends-on",
+      "to": "tooling.task",
+      "sources": [
+        ".github/workflows/ci.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.generate",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "scripts/generation/generate-client.ts",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.jet",
+      "relation": "depends-on",
+      "to": "backend.postgres.migrate",
+      "sources": [
+        "scripts/generation/generate-database.ts",
+        "backend/internal/data/postgres/postgres_migrations.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.tests",
+      "relation": "imports",
+      "to": "tooling.compose",
+      "sources": [
+        "scripts/testing/e2e.ts",
+        "scripts/development/compose.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.dev",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.dev",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.dev",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/development/dev.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.generate",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.generate",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.generate",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/generation/generate-client.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.jet",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.jet",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.jet",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/generation/generate-database.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.tests",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.tests",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.tests",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/testing/e2e.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.database",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.database",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.database",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/testing/backend-database-tests.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.smoke",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.smoke",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.smoke",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/testing/compose-smoke.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.select",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.select",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.select",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/ci/select-suites.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.release",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.release",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.release",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/release/release.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.security",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.security",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.security",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/security/scan-dependencies.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.diagnostics",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.diagnostics",
+      "relation": "runs-in",
+      "to": "tooling.bun",
+      "sources": [
+        "Taskfile.yml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.diagnostics",
+      "relation": "imports",
+      "to": "tooling.shared",
+      "sources": [
+        "scripts/diagnostics/memory.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.task",
+      "relation": "calls",
+      "to": "tooling.go",
+      "sources": [
+        "Taskfile.yml",
+        "backend/internal/presentation/httpapi/contract/generate.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "tooling.go",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/httpapi/contract/generate.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.http.strict",
+      "relation": "depends-on",
+      "to": "tooling.go",
+      "sources": [
+        "backend/internal/presentation/httpapi/contract/generate.go",
+        "contracts/backend/oapi-codegen.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.client",
+      "relation": "depends-on",
+      "to": "tooling.generate",
+      "sources": [
+        "scripts/generation/generate-client.ts",
+        "frontend/openapi-generator.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

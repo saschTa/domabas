@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "extends": "infra",
+  "node": {
+    "id": "infra.init",
+    "kind": "resource",
+    "label": "Bun initializer image",
+    "sources": [
+      "infra/init/Dockerfile",
+      "infra/init/init.ts"
+    ],
+    "place": {
+      "anchor": "infra.postgres",
+      "side": "below"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "children": [
+      {
+        "id": "infra.database-init",
+        "kind": "runtime",
+        "label": "database-init",
+        "sources": [
+          "compose.yaml",
+          "infra/init/init.ts"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.model-init",
+        "kind": "runtime",
+        "label": "model-init",
+        "sources": [
+          "compose.yaml",
+          "infra/init/init.ts"
+        ],
+        "place": {
+          "anchor": "infra.database-init",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.databases",
+        "kind": "code",
+        "label": "databases() provisions the role, database and vector extension",
+        "sources": [
+          "infra/init/init.ts"
+        ],
+        "place": {
+          "anchor": "infra.database-init",
+          "side": "below"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.verify",
+        "kind": "code",
+        "label": "provisionEmbeddingModel() checks size and SHA-256",
+        "sources": [
+          "infra/init/embedding-model.ts"
+        ],
+        "place": {
+          "anchor": "infra.model-init",
+          "side": "below"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "infra.huggingface",
+        "kind": "external",
+        "label": "Hugging Face model download on cache miss",
+        "sources": [
+          "infra/init/embedding-model.ts"
+        ],
+        "place": {
+          "anchor": "infra.verify",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "infra.database-init",
+      "relation": "connects-to",
+      "to": "infra.postgres",
+      "sources": [
+        "infra/init/init.ts",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.databases",
+      "relation": "runs-in",
+      "to": "infra.database-init",
+      "sources": [
+        "infra/init/init.ts",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.databases",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "infra/init/init.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.verify",
+      "relation": "runs-in",
+      "to": "infra.model-init",
+      "sources": [
+        "infra/init/init.ts",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.model-init",
+      "relation": "connects-to",
+      "to": "infra.huggingface",
+      "sources": [
+        "compose.yaml",
+        "infra/init/init.ts",
+        "infra/init/embedding-model.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.verify",
+      "relation": "reads-from",
+      "to": "infra.model",
+      "sources": [
+        "infra/init/embedding-model.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.verify",
+      "relation": "writes-to",
+      "to": "infra.model",
+      "sources": [
+        "infra/init/embedding-model.ts"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "extends": "domabas",
+  "node": {
+    "id": "backend",
+    "kind": "domain",
+    "label": "Go API and embedded workers",
+    "sources": [
+      "backend/cmd/server/main.go",
+      "backend/internal/bootstrap/backend_app.go",
+      "backend/go.mod"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "children": [
+      {
+        "id": "backend.server",
+        "kind": "code",
+        "label": "Go HTTP server",
+        "sources": [
+          "backend/cmd/server/main.go",
+          "backend/Dockerfile"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "place": {
+          "anchor": "backend.identity",
+          "side": "left"
+        }
+      },
+      {
+        "id": "backend.bootstrap",
+        "kind": "module",
+        "label": "BackendApp composition and shutdown",
+        "sources": [
+          "backend/internal/bootstrap/backend_app.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "place": {
+          "anchor": "backend.server",
+          "side": "above"
+        }
+      },
+      {
+        "id": "backend.config",
+        "kind": "type",
+        "label": "BackendConfig",
+        "sources": [
+          "backend/internal/config/backend_config.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.config.databaseurl",
+            "kind": "field",
+            "label": "DatabaseURL",
+            "sources": [
+              "backend/internal/config/backend_config.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.config.documentprocessorurl",
+            "kind": "field",
+            "label": "DocumentProcessorURL",
+            "sources": [
+              "backend/internal/config/backend_config.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.config.documentstorageroot",
+            "kind": "field",
+            "label": "DocumentStorageRoot",
+            "sources": [
+              "backend/internal/config/backend_config.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.config.embeddingqueuesize",
+            "kind": "field",
+            "label": "EmbeddingQueueSize",
+            "sources": [
+              "backend/internal/config/backend_config.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.migrate",
+        "kind": "code",
+        "label": "migrate",
+        "sources": [
+          "backend/cmd/migrate/main.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.bootstrap-admin",
+        "kind": "code",
+        "label": "bootstrap-admin",
+        "sources": [
+          "backend/cmd/bootstrap-admin/main.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.adopt-legacy",
+        "kind": "code",
+        "label": "adopt-legacy",
+        "sources": [
+          "backend/cmd/adopt-legacy/main.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend",
+      "relation": "uses-domain",
+      "to": "contract",
+      "sources": [
+        "backend/internal/presentation/httpapi/http_router.go",
+        "backend/internal/presentation/httpapi/contract/generate.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend",
+      "relation": "uses-domain",
+      "to": "processor",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/data/document/datasources/processor/remote_document_processor_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.server",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/Dockerfile",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.server",
+      "relation": "exposes-api",
+      "to": "contract.http",
+      "sources": [
+        "backend/cmd/server/main.go",
+        "backend/internal/presentation/httpapi/http_router.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.server",
+      "relation": "calls",
+      "to": "backend.bootstrap",
+      "sources": [
+        "backend/cmd/server/main.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.server",
+      "relation": "imports",
+      "to": "backend.config",
+      "sources": [
+        "backend/cmd/server/main.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.http",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.postgres",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.postgres.migrate",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.jobs.executor",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.identity.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.document.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.scheduler.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.invoice.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.paperless.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.email.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.chat.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap",
+      "relation": "calls",
+      "to": "backend.realtime.wiring",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.migrate",
+      "relation": "calls",
+      "to": "backend.postgres",
+      "sources": [
+        "backend/cmd/migrate/main.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap-admin",
+      "relation": "calls",
+      "to": "backend.postgres",
+      "sources": [
+        "backend/cmd/bootstrap-admin/main.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.adopt-legacy",
+      "relation": "calls",
+      "to": "backend.postgres",
+      "sources": [
+        "backend/cmd/adopt-legacy/main.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap-admin",
+      "relation": "calls",
+      "to": "backend.identity.wiring",
+      "sources": [
+        "backend/cmd/bootstrap-admin/main.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

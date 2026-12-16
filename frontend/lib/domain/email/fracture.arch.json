@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.email",
+    "kind": "domain",
+    "label": "Mailbox settings and activity",
+    "sources": [
+      "frontend/lib/domain/email/models/email.dart",
+      "frontend/lib/presentation/email/cubits/email_providers_cubit.dart",
+      "frontend/lib/data/email/repos/remote_email_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.email.state",
+        "kind": "type",
+        "label": "EmailProvidersCubit",
+        "sources": [
+          "frontend/lib/presentation/email/cubits/email_providers_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.email.port",
+        "kind": "type",
+        "label": "EmailRepository",
+        "sources": [
+          "frontend/lib/domain/email/interfaces/email_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.email.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.email.model",
+        "kind": "type",
+        "label": "EmailProvider",
+        "sources": [
+          "frontend/lib/domain/email/models/email.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.email.model.namespaceid",
+            "kind": "field",
+            "label": "namespaceId",
+            "sources": [
+              "frontend/lib/domain/email/models/email.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.email.model.host",
+            "kind": "field",
+            "label": "host",
+            "sources": [
+              "frontend/lib/domain/email/models/email.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.email.model.mailbox",
+            "kind": "field",
+            "label": "mailbox",
+            "sources": [
+              "frontend/lib/domain/email/models/email.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.email.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.email.repository",
+        "kind": "type",
+        "label": "RemoteEmailRepository",
+        "sources": [
+          "frontend/lib/data/email/repos/remote_email_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.email.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.email.source",
+        "kind": "type",
+        "label": "EmailRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/email/datasources/email_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.email.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.document",
+      "side": "below"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.email.state",
+      "relation": "imports",
+      "to": "frontend.email.port",
+      "sources": [
+        "frontend/lib/presentation/email/cubits/email_providers_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.email.repository",
+      "relation": "imports",
+      "to": "frontend.email.port",
+      "sources": [
+        "frontend/lib/data/email/repos/remote_email_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.email.repository",
+      "relation": "calls",
+      "to": "frontend.email.source",
+      "sources": [
+        "frontend/lib/data/email/repos/remote_email_repository.dart",
+        "frontend/lib/data/email/datasources/email_remote_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.email.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.email.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/email/datasources/email_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.email.state",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

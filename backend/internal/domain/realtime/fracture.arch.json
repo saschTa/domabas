@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.realtime",
+    "kind": "domain",
+    "label": "Live updates and session checks",
+    "sources": [
+      "backend/internal/bootstrap/realtime/realtime_container.go",
+      "backend/internal/domain/realtime/models/realtime.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.identity",
+      "side": "above"
+    },
+    "children": [
+      {
+        "id": "backend.realtime.model",
+        "kind": "type",
+        "label": "RealtimeSubject",
+        "sources": [
+          "backend/internal/domain/realtime/models/realtime.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.realtime.model.accountid",
+            "kind": "field",
+            "label": "AccountID",
+            "sources": [
+              "backend/internal/domain/realtime/models/realtime.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.realtime.model.credentialrevision",
+            "kind": "field",
+            "label": "CredentialRevision",
+            "sources": [
+              "backend/internal/domain/realtime/models/realtime.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.realtime.wiring",
+        "kind": "module",
+        "label": "Realtime construction",
+        "sources": [
+          "backend/internal/bootstrap/realtime/realtime_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.realtime.http",
+        "kind": "module",
+        "label": "Realtime routes and handlers",
+        "sources": [
+          "backend/internal/presentation/realtime/routes/realtime_routes.go",
+          "backend/internal/presentation/realtime/handlers/realtime_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.realtime.service",
+        "kind": "code",
+        "label": "RealtimeService",
+        "sources": [
+          "backend/internal/domain/realtime/services/realtime_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.realtime.repository",
+        "kind": "code",
+        "label": "RealtimeAuthorityRepository",
+        "sources": [
+          "backend/internal/data/realtime/repos/realtime_authority_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.realtime.sql",
+        "kind": "module",
+        "label": "Realtime persistence",
+        "sources": [
+          "backend/internal/data/realtime/datasources/realtime_authority_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.realtime.listener",
+        "kind": "code",
+        "label": "PostgreSQL notification listener",
+        "sources": [
+          "backend/internal/data/realtime/datasources/realtime_notification_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.realtime",
+      "relation": "uses-domain",
+      "to": "backend.identity",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/realtime/realtime_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.wiring",
+      "relation": "imports",
+      "to": "backend.realtime.service",
+      "sources": [
+        "backend/internal/bootstrap/realtime/realtime_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.wiring",
+      "relation": "imports",
+      "to": "backend.realtime.repository",
+      "sources": [
+        "backend/internal/bootstrap/realtime/realtime_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/realtime/routes/realtime_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/realtime/realtime_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.service",
+      "relation": "calls",
+      "to": "backend.realtime.repository",
+      "sources": [
+        "backend/internal/domain/realtime/services/realtime_service.go",
+        "backend/internal/bootstrap/realtime/realtime_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.repository",
+      "relation": "calls",
+      "to": "backend.realtime.sql",
+      "sources": [
+        "backend/internal/data/realtime/repos/realtime_authority_repository.go",
+        "backend/internal/bootstrap/realtime/realtime_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/realtime/datasources/realtime_authority_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.wiring",
+      "relation": "depends-on",
+      "to": "backend.realtime.listener",
+      "sources": [
+        "backend/internal/bootstrap/realtime/realtime_container.go",
+        "backend/internal/data/realtime/datasources/realtime_notification_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.listener",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/realtime/datasources/realtime_notification_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.realtime.http",
+      "relation": "calls",
+      "to": "backend.realtime.service",
+      "sources": [
+        "backend/internal/presentation/realtime/handlers/realtime_connection.go",
+        "backend/internal/bootstrap/realtime/realtime_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

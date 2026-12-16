@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.invoice",
+    "kind": "domain",
+    "label": "Invoice search and details",
+    "sources": [
+      "frontend/lib/domain/invoice/models/invoice.dart",
+      "frontend/lib/presentation/invoice/cubits/invoices_cubit.dart",
+      "frontend/lib/data/invoice/repos/remote_invoice_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.invoice.state",
+        "kind": "type",
+        "label": "InvoicesCubit",
+        "sources": [
+          "frontend/lib/presentation/invoice/cubits/invoices_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.invoice.port",
+        "kind": "type",
+        "label": "InvoiceRepository",
+        "sources": [
+          "frontend/lib/domain/invoice/interfaces/invoice_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.invoice.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.invoice.model",
+        "kind": "type",
+        "label": "Invoice",
+        "sources": [
+          "frontend/lib/domain/invoice/models/invoice.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.invoice.model.documentid",
+            "kind": "field",
+            "label": "documentId",
+            "sources": [
+              "frontend/lib/domain/invoice/models/invoice.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.invoice.model.totalgross",
+            "kind": "field",
+            "label": "totalGross",
+            "sources": [
+              "frontend/lib/domain/invoice/models/invoice.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.invoice.model.currency",
+            "kind": "field",
+            "label": "currency",
+            "sources": [
+              "frontend/lib/domain/invoice/models/invoice.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.invoice.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.invoice.repository",
+        "kind": "type",
+        "label": "RemoteInvoiceRepository",
+        "sources": [
+          "frontend/lib/data/invoice/repos/remote_invoice_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.invoice.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.invoice.source",
+        "kind": "type",
+        "label": "InvoiceRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/invoice/datasources/invoice_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.invoice.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.document",
+      "side": "right"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.invoice.state",
+      "relation": "imports",
+      "to": "frontend.invoice.port",
+      "sources": [
+        "frontend/lib/presentation/invoice/cubits/invoices_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.invoice.repository",
+      "relation": "imports",
+      "to": "frontend.invoice.port",
+      "sources": [
+        "frontend/lib/data/invoice/repos/remote_invoice_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.invoice.repository",
+      "relation": "calls",
+      "to": "frontend.invoice.source",
+      "sources": [
+        "frontend/lib/data/invoice/repos/remote_invoice_repository.dart",
+        "frontend/lib/data/invoice/datasources/invoice_remote_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.invoice.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.invoice.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/invoice/datasources/invoice_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.invoice.state",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

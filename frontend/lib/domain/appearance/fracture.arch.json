@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.appearance",
+    "kind": "domain",
+    "label": "Theme preferences",
+    "sources": [
+      "frontend/lib/domain/appearance/models/appearance_preference.dart",
+      "frontend/lib/presentation/appearance/cubits/appearance_cubit.dart",
+      "frontend/lib/data/appearance/repos/local_appearance_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.appearance.state",
+        "kind": "type",
+        "label": "AppearanceCubit",
+        "sources": [
+          "frontend/lib/presentation/appearance/cubits/appearance_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.appearance.port",
+        "kind": "type",
+        "label": "AppearanceRepository",
+        "sources": [
+          "frontend/lib/domain/appearance/interfaces/appearance_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.appearance.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.appearance.model",
+        "kind": "type",
+        "label": "AppearancePreference",
+        "sources": [
+          "frontend/lib/domain/appearance/models/appearance_preference.dart"
+        ],
+        "place": {
+          "anchor": "frontend.appearance.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.appearance.repository",
+        "kind": "type",
+        "label": "LocalAppearanceRepository",
+        "sources": [
+          "frontend/lib/data/appearance/repos/local_appearance_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.appearance.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.appearance.source",
+        "kind": "type",
+        "label": "PreferencesAppearanceDataSource",
+        "sources": [
+          "frontend/lib/data/appearance/datasources/preferences_appearance_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.appearance.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.server",
+      "side": "left"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.appearance.state",
+      "relation": "imports",
+      "to": "frontend.appearance.port",
+      "sources": [
+        "frontend/lib/presentation/appearance/cubits/appearance_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.appearance.repository",
+      "relation": "imports",
+      "to": "frontend.appearance.port",
+      "sources": [
+        "frontend/lib/data/appearance/repos/local_appearance_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.appearance.repository",
+      "relation": "calls",
+      "to": "frontend.appearance.source",
+      "sources": [
+        "frontend/lib/data/appearance/repos/local_appearance_repository.dart",
+        "frontend/lib/data/appearance/datasources/preferences_appearance_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.appearance.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.appearance.state",
+      "sources": [
+        "frontend/lib/app/domabas_app.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

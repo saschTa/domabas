@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.chat",
+    "kind": "domain",
+    "label": "Conversations and source links",
+    "sources": [
+      "frontend/lib/domain/chat/models/chat.dart",
+      "frontend/lib/presentation/chat/cubits/chat_cubit.dart",
+      "frontend/lib/data/chat/repos/remote_chat_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.chat.state",
+        "kind": "type",
+        "label": "ChatCubit",
+        "sources": [
+          "frontend/lib/presentation/chat/cubits/chat_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.chat.port",
+        "kind": "type",
+        "label": "ChatRepository",
+        "sources": [
+          "frontend/lib/domain/chat/interfaces/chat_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.chat.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.chat.model",
+        "kind": "type",
+        "label": "ChatConversation",
+        "sources": [
+          "frontend/lib/domain/chat/models/chat.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.chat.model.id",
+            "kind": "field",
+            "label": "id",
+            "sources": [
+              "frontend/lib/domain/chat/models/chat.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.chat.model.title",
+            "kind": "field",
+            "label": "title",
+            "sources": [
+              "frontend/lib/domain/chat/models/chat.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.chat.model.activeturnid",
+            "kind": "field",
+            "label": "activeTurnId",
+            "sources": [
+              "frontend/lib/domain/chat/models/chat.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.chat.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.chat.repository",
+        "kind": "type",
+        "label": "RemoteChatRepository",
+        "sources": [
+          "frontend/lib/data/chat/repos/remote_chat_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.chat.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.chat.source",
+        "kind": "type",
+        "label": "ChatRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/chat/datasources/chat_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.chat.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.invoice",
+      "side": "right"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.chat.state",
+      "relation": "imports",
+      "to": "frontend.chat.port",
+      "sources": [
+        "frontend/lib/presentation/chat/cubits/chat_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.chat.repository",
+      "relation": "imports",
+      "to": "frontend.chat.port",
+      "sources": [
+        "frontend/lib/data/chat/repos/remote_chat_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.chat.repository",
+      "relation": "calls",
+      "to": "frontend.chat.source",
+      "sources": [
+        "frontend/lib/data/chat/repos/remote_chat_repository.dart",
+        "frontend/lib/data/chat/datasources/chat_remote_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.chat.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.chat.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/chat/datasources/chat_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.chat.state",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

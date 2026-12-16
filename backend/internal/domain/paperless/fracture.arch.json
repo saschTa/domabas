@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.paperless",
+    "kind": "domain",
+    "label": "Paperless-ngx imports",
+    "sources": [
+      "backend/internal/bootstrap/paperless/paperless_container.go",
+      "backend/internal/domain/paperless/models/paperless_run.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.document",
+      "side": "below"
+    },
+    "children": [
+      {
+        "id": "backend.paperless.model",
+        "kind": "type",
+        "label": "PaperlessRun",
+        "sources": [
+          "backend/internal/domain/paperless/models/paperless_run.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.paperless.model.state",
+            "kind": "field",
+            "label": "State",
+            "sources": [
+              "backend/internal/domain/paperless/models/paperless_run.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.paperless.model.imported",
+            "kind": "field",
+            "label": "Imported",
+            "sources": [
+              "backend/internal/domain/paperless/models/paperless_run.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.paperless.model.cancelrequested",
+            "kind": "field",
+            "label": "CancelRequested",
+            "sources": [
+              "backend/internal/domain/paperless/models/paperless_run.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.paperless.wiring",
+        "kind": "module",
+        "label": "Paperless construction",
+        "sources": [
+          "backend/internal/bootstrap/paperless/paperless_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.paperless.http",
+        "kind": "module",
+        "label": "Paperless routes and handlers",
+        "sources": [
+          "backend/internal/presentation/paperless/routes/paperless_routes.go",
+          "backend/internal/presentation/paperless/handlers/paperless_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.paperless.service",
+        "kind": "code",
+        "label": "PaperlessJobsService",
+        "sources": [
+          "backend/internal/domain/paperless/services/paperless_jobs_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.paperless.repository",
+        "kind": "code",
+        "label": "PaperlessRepository",
+        "sources": [
+          "backend/internal/data/paperless/repos/paperless_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.paperless.sql",
+        "kind": "module",
+        "label": "Paperless persistence",
+        "sources": [
+          "backend/internal/data/paperless/datasources/paperless_jobs_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.paperless.import",
+        "kind": "code",
+        "label": "PaperlessImportService",
+        "sources": [
+          "backend/internal/domain/paperless/services/paperless_import_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.paperless.provider",
+        "kind": "external",
+        "label": "Paperless-ngx",
+        "sources": [
+          "backend/internal/data/paperless/datasources/paperless_remote_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.paperless.provider.api",
+            "kind": "api",
+            "label": "REST document listing and download",
+            "sources": [
+              "backend/internal/data/paperless/datasources/paperless_remote_data_source.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.paperless.remote",
+        "kind": "code",
+        "label": "Paperless client",
+        "sources": [
+          "backend/internal/data/paperless/datasources/paperless_remote_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.paperless",
+      "relation": "uses-domain",
+      "to": "backend.identity",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/paperless/paperless_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless",
+      "relation": "uses-domain",
+      "to": "backend.scheduler",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/paperless/paperless_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless",
+      "relation": "uses-domain",
+      "to": "backend.document",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/paperless/paperless_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.wiring",
+      "relation": "imports",
+      "to": "backend.paperless.service",
+      "sources": [
+        "backend/internal/bootstrap/paperless/paperless_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.wiring",
+      "relation": "imports",
+      "to": "backend.paperless.repository",
+      "sources": [
+        "backend/internal/bootstrap/paperless/paperless_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/paperless/routes/paperless_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/paperless/paperless_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.http",
+      "relation": "calls",
+      "to": "backend.paperless.service",
+      "sources": [
+        "backend/internal/presentation/paperless/handlers/paperless_handler.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/paperless/paperless_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.service",
+      "relation": "calls",
+      "to": "backend.paperless.sql",
+      "sources": [
+        "backend/internal/domain/paperless/services/paperless_jobs_service.go",
+        "backend/internal/bootstrap/paperless/paperless_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/paperless/datasources/paperless_jobs_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.sql",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/paperless/datasources/paperless_jobs_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.wiring",
+      "relation": "depends-on",
+      "to": "backend.paperless.import",
+      "sources": [
+        "backend/internal/bootstrap/paperless/paperless_container.go",
+        "backend/internal/domain/paperless/services/paperless_import_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.import",
+      "relation": "calls",
+      "to": "backend.paperless.repository",
+      "sources": [
+        "backend/internal/bootstrap/paperless/paperless_container.go",
+        "backend/internal/domain/paperless/services/paperless_import_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.import",
+      "relation": "calls",
+      "to": "backend.document.ingestion",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/paperless/paperless_container.go",
+        "backend/internal/domain/paperless/services/paperless_import_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.provider",
+      "relation": "exposes-api",
+      "to": "backend.paperless.provider.api",
+      "sources": [
+        "backend/internal/data/paperless/datasources/paperless_remote_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.wiring",
+      "relation": "depends-on",
+      "to": "backend.paperless.remote",
+      "sources": [
+        "backend/internal/bootstrap/paperless/paperless_container.go",
+        "backend/internal/data/paperless/datasources/paperless_remote_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.remote",
+      "relation": "calls-api",
+      "to": "backend.paperless.provider.api",
+      "sources": [
+        "backend/internal/data/paperless/datasources/paperless_remote_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.repository",
+      "relation": "calls",
+      "to": "backend.paperless.remote",
+      "sources": [
+        "backend/internal/bootstrap/paperless/paperless_container.go",
+        "backend/internal/data/paperless/repos/paperless_repository.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.paperless.service",
+      "relation": "calls",
+      "to": "backend.paperless.import",
+      "sources": [
+        "backend/internal/domain/paperless/services/paperless_jobs_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

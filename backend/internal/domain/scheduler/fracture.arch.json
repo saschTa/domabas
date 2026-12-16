@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.scheduler",
+    "kind": "domain",
+    "label": "Resource limits and admission",
+    "sources": [
+      "backend/internal/bootstrap/scheduler/scheduler_container.go",
+      "backend/internal/domain/scheduler/models/scheduler.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.identity",
+      "side": "below"
+    },
+    "children": [
+      {
+        "id": "backend.scheduler.model",
+        "kind": "type",
+        "label": "SchedulerResource",
+        "sources": [
+          "backend/internal/domain/scheduler/models/scheduler.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.scheduler.model.limit",
+            "kind": "field",
+            "label": "Limit",
+            "sources": [
+              "backend/internal/domain/scheduler/models/scheduler.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.scheduler.model.activejobs",
+            "kind": "field",
+            "label": "ActiveJobs",
+            "sources": [
+              "backend/internal/domain/scheduler/models/scheduler.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.scheduler.wiring",
+        "kind": "module",
+        "label": "Scheduler construction",
+        "sources": [
+          "backend/internal/bootstrap/scheduler/scheduler_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.scheduler.http",
+        "kind": "module",
+        "label": "Scheduler routes and handlers",
+        "sources": [
+          "backend/internal/presentation/scheduler/routes/scheduler_routes.go",
+          "backend/internal/presentation/scheduler/handlers/scheduler_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.scheduler.service",
+        "kind": "code",
+        "label": "SchedulerService",
+        "sources": [
+          "backend/internal/domain/scheduler/services/scheduler_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.scheduler.repository",
+        "kind": "code",
+        "label": "SchedulerRepository",
+        "sources": [
+          "backend/internal/data/scheduler/repos/scheduler_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.scheduler.sql",
+        "kind": "module",
+        "label": "Scheduler persistence",
+        "sources": [
+          "backend/internal/data/scheduler/datasources/scheduler_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.scheduler",
+      "relation": "uses-domain",
+      "to": "backend.identity",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/scheduler/scheduler_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.wiring",
+      "relation": "imports",
+      "to": "backend.scheduler.service",
+      "sources": [
+        "backend/internal/bootstrap/scheduler/scheduler_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.wiring",
+      "relation": "imports",
+      "to": "backend.scheduler.repository",
+      "sources": [
+        "backend/internal/bootstrap/scheduler/scheduler_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/scheduler/routes/scheduler_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/scheduler/scheduler_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.http",
+      "relation": "calls",
+      "to": "backend.scheduler.service",
+      "sources": [
+        "backend/internal/presentation/scheduler/handlers/scheduler_handler.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/scheduler/scheduler_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.service",
+      "relation": "calls",
+      "to": "backend.scheduler.repository",
+      "sources": [
+        "backend/internal/domain/scheduler/services/scheduler_service.go",
+        "backend/internal/bootstrap/scheduler/scheduler_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.repository",
+      "relation": "calls",
+      "to": "backend.scheduler.sql",
+      "sources": [
+        "backend/internal/data/scheduler/repos/scheduler_repository.go",
+        "backend/internal/bootstrap/scheduler/scheduler_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/scheduler/datasources/scheduler_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.scheduler.sql",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/scheduler/datasources/scheduler_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

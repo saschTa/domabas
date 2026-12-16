@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.workload",
+    "kind": "domain",
+    "label": "Workload limits",
+    "sources": [
+      "frontend/lib/domain/workload/models/workload_settings.dart",
+      "frontend/lib/presentation/workload/cubits/workload_settings_cubit.dart",
+      "frontend/lib/data/workload/repos/remote_workload_settings_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.workload.state",
+        "kind": "type",
+        "label": "WorkloadSettingsCubit",
+        "sources": [
+          "frontend/lib/presentation/workload/cubits/workload_settings_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.workload.port",
+        "kind": "type",
+        "label": "WorkloadSettingsRepository",
+        "sources": [
+          "frontend/lib/domain/workload/interfaces/workload_settings_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.workload.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.workload.model",
+        "kind": "type",
+        "label": "WorkloadSettings",
+        "sources": [
+          "frontend/lib/domain/workload/models/workload_settings.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.workload.model.revision",
+            "kind": "field",
+            "label": "revision",
+            "sources": [
+              "frontend/lib/domain/workload/models/workload_settings.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.workload.model.resources",
+            "kind": "field",
+            "label": "resources",
+            "sources": [
+              "frontend/lib/domain/workload/models/workload_settings.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.workload.model.pipelines",
+            "kind": "field",
+            "label": "pipelines",
+            "sources": [
+              "frontend/lib/domain/workload/models/workload_settings.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.workload.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.workload.repository",
+        "kind": "type",
+        "label": "RemoteWorkloadSettingsRepository",
+        "sources": [
+          "frontend/lib/data/workload/repos/remote_workload_settings_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.workload.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.workload.source",
+        "kind": "type",
+        "label": "WorkloadRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/workload/datasources/workload_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.workload.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.paperless",
+      "side": "right"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.workload.state",
+      "relation": "imports",
+      "to": "frontend.workload.port",
+      "sources": [
+        "frontend/lib/presentation/workload/cubits/workload_settings_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.workload.repository",
+      "relation": "imports",
+      "to": "frontend.workload.port",
+      "sources": [
+        "frontend/lib/data/workload/repos/remote_workload_settings_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.workload.repository",
+      "relation": "calls",
+      "to": "frontend.workload.source",
+      "sources": [
+        "frontend/lib/data/workload/repos/remote_workload_settings_repository.dart",
+        "frontend/lib/data/workload/datasources/workload_remote_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.workload.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.workload.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/workload/datasources/workload_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.workload.state",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

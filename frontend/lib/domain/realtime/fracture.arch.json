@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.realtime",
+    "kind": "domain",
+    "label": "Live refresh",
+    "sources": [
+      "frontend/lib/domain/realtime/models/realtime.dart",
+      "frontend/lib/presentation/realtime/cubits/realtime_cubit.dart",
+      "frontend/lib/data/realtime/repos/remote_realtime_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.realtime.state",
+        "kind": "type",
+        "label": "RealtimeCubit",
+        "sources": [
+          "frontend/lib/presentation/realtime/cubits/realtime_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.realtime.port",
+        "kind": "type",
+        "label": "RealtimeRepository",
+        "sources": [
+          "frontend/lib/domain/realtime/interfaces/realtime_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.realtime.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.realtime.model",
+        "kind": "type",
+        "label": "RealtimeEvent",
+        "sources": [
+          "frontend/lib/domain/realtime/models/realtime.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.realtime.model.kind",
+            "kind": "field",
+            "label": "kind",
+            "sources": [
+              "frontend/lib/domain/realtime/models/realtime.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.realtime.model.topics",
+            "kind": "field",
+            "label": "topics",
+            "sources": [
+              "frontend/lib/domain/realtime/models/realtime.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.realtime.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.realtime.repository",
+        "kind": "type",
+        "label": "RemoteRealtimeRepository",
+        "sources": [
+          "frontend/lib/data/realtime/repos/remote_realtime_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.realtime.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.realtime.source",
+        "kind": "type",
+        "label": "RealtimeWebSocketDataSource",
+        "sources": [
+          "frontend/lib/data/realtime/datasources/realtime_websocket_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.realtime.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.identity",
+      "side": "right"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.realtime.state",
+      "relation": "imports",
+      "to": "frontend.realtime.port",
+      "sources": [
+        "frontend/lib/presentation/realtime/cubits/realtime_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.realtime.repository",
+      "relation": "imports",
+      "to": "frontend.realtime.port",
+      "sources": [
+        "frontend/lib/data/realtime/repos/remote_realtime_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.realtime.repository",
+      "relation": "calls",
+      "to": "frontend.realtime.source",
+      "sources": [
+        "frontend/lib/data/realtime/repos/remote_realtime_repository.dart",
+        "frontend/lib/data/realtime/datasources/realtime_websocket_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.realtime.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.realtime.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/realtime/datasources/realtime_websocket_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.realtime.source",
+      "relation": "calls-api",
+      "to": "contract.http",
+      "sources": [
+        "frontend/lib/data/realtime/datasources/realtime_websocket_data_source.dart",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.realtime.state",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

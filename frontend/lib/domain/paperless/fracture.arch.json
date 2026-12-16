@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.paperless",
+    "kind": "domain",
+    "label": "Paperless import progress",
+    "sources": [
+      "frontend/lib/domain/paperless/models/paperless.dart",
+      "frontend/lib/presentation/paperless/cubits/paperless_import_cubit.dart",
+      "frontend/lib/data/paperless/repos/remote_paperless_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.paperless.state",
+        "kind": "type",
+        "label": "PaperlessImportCubit",
+        "sources": [
+          "frontend/lib/presentation/paperless/cubits/paperless_import_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.paperless.port",
+        "kind": "type",
+        "label": "PaperlessRepository",
+        "sources": [
+          "frontend/lib/domain/paperless/interfaces/paperless_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.paperless.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.paperless.model",
+        "kind": "type",
+        "label": "PaperlessOutcome",
+        "sources": [
+          "frontend/lib/domain/paperless/models/paperless.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.paperless.model.sourceid",
+            "kind": "field",
+            "label": "sourceId",
+            "sources": [
+              "frontend/lib/domain/paperless/models/paperless.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.paperless.model.status",
+            "kind": "field",
+            "label": "status",
+            "sources": [
+              "frontend/lib/domain/paperless/models/paperless.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.paperless.model.documentid",
+            "kind": "field",
+            "label": "documentId",
+            "sources": [
+              "frontend/lib/domain/paperless/models/paperless.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.paperless.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.paperless.repository",
+        "kind": "type",
+        "label": "RemotePaperlessRepository",
+        "sources": [
+          "frontend/lib/data/paperless/repos/remote_paperless_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.paperless.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.paperless.source",
+        "kind": "type",
+        "label": "PaperlessRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/paperless/datasources/paperless_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.paperless.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "place": {
+      "anchor": "frontend.email",
+      "side": "right"
+    },
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.paperless.state",
+      "relation": "imports",
+      "to": "frontend.paperless.port",
+      "sources": [
+        "frontend/lib/presentation/paperless/cubits/paperless_import_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.paperless.repository",
+      "relation": "imports",
+      "to": "frontend.paperless.port",
+      "sources": [
+        "frontend/lib/data/paperless/repos/remote_paperless_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.paperless.repository",
+      "relation": "calls",
+      "to": "frontend.paperless.source",
+      "sources": [
+        "frontend/lib/data/paperless/repos/remote_paperless_repository.dart",
+        "frontend/lib/data/paperless/datasources/paperless_remote_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.paperless.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.paperless.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/paperless/datasources/paperless_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

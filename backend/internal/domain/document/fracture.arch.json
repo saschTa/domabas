@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.document",
+    "kind": "domain",
+    "label": "Document library and processing",
+    "sources": [
+      "backend/internal/bootstrap/document/document_container.go",
+      "backend/internal/domain/document/models/document.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.identity",
+      "side": "right"
+    },
+    "children": [
+      {
+        "id": "backend.document.model",
+        "kind": "type",
+        "label": "Document",
+        "sources": [
+          "backend/internal/domain/document/models/document.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.document.model.id",
+            "kind": "field",
+            "label": "ID",
+            "sources": [
+              "backend/internal/domain/document/models/document.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.document.model.title",
+            "kind": "field",
+            "label": "Title",
+            "sources": [
+              "backend/internal/domain/document/models/document.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.document.model.thumbnail",
+            "kind": "field",
+            "label": "Thumbnail",
+            "sources": [
+              "backend/internal/domain/document/models/document.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.document.wiring",
+        "kind": "module",
+        "label": "Document construction",
+        "sources": [
+          "backend/internal/bootstrap/document/document_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.http",
+        "kind": "module",
+        "label": "Document routes and handlers",
+        "sources": [
+          "backend/internal/presentation/document/routes/document_routes.go",
+          "backend/internal/presentation/document/handlers/document_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.service",
+        "kind": "code",
+        "label": "DocumentService",
+        "sources": [
+          "backend/internal/domain/document/services/document_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.repository",
+        "kind": "code",
+        "label": "DocumentRepository",
+        "sources": [
+          "backend/internal/data/document/repos/document_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.sql",
+        "kind": "module",
+        "label": "Document persistence",
+        "sources": [
+          "backend/internal/data/document/datasources/documents.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.ingestion",
+        "kind": "code",
+        "label": "DocumentIngestionService",
+        "sources": [
+          "backend/internal/domain/document/services/document_ingestion_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.import",
+        "kind": "code",
+        "label": "DocumentImportService",
+        "sources": [
+          "backend/internal/domain/document/services/document_import_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.property",
+        "kind": "code",
+        "label": "DocumentPropertyService",
+        "sources": [
+          "backend/internal/domain/document/services/document_property_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.thumbnail",
+        "kind": "code",
+        "label": "DocumentThumbnailService",
+        "sources": [
+          "backend/internal/domain/document/services/document_thumbnail_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.ai",
+        "kind": "code",
+        "label": "DocumentAIService",
+        "sources": [
+          "backend/internal/domain/document/services/document_ai_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.vocabulary",
+        "kind": "code",
+        "label": "DocumentVocabularyService",
+        "sources": [
+          "backend/internal/domain/document/services/document_vocabulary_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.files",
+        "kind": "code",
+        "label": "Staging and original files",
+        "sources": [
+          "backend/internal/data/document/datasources/filesystem/document_file_system_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.processor",
+        "kind": "code",
+        "label": "Remote document processor client",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/remote_document_processor_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.document.provider",
+        "kind": "external",
+        "label": "Configured AI provider",
+        "sources": [
+          "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.document.provider.api",
+            "kind": "api",
+            "label": "OpenAI-compatible chat completions",
+            "sources": [
+              "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.document.inference",
+        "kind": "code",
+        "label": "Property extraction client",
+        "sources": [
+          "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.document",
+      "relation": "uses-domain",
+      "to": "backend.identity",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/document/document_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document",
+      "relation": "uses-domain",
+      "to": "backend.scheduler",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/document/document_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "imports",
+      "to": "backend.document.service",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "imports",
+      "to": "backend.document.repository",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/document/routes/document_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/document/document_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.http",
+      "relation": "calls",
+      "to": "backend.document.service",
+      "sources": [
+        "backend/internal/presentation/document/handlers/document_handler.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/document/document_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.service",
+      "relation": "calls",
+      "to": "backend.document.repository",
+      "sources": [
+        "backend/internal/domain/document/services/document_service.go",
+        "backend/internal/bootstrap/document/document_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.repository",
+      "relation": "calls",
+      "to": "backend.document.sql",
+      "sources": [
+        "backend/internal/data/document/repos/document_repository.go",
+        "backend/internal/bootstrap/document/document_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/document/datasources/documents.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.sql",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/document/datasources/documents.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.ingestion",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/domain/document/services/document_ingestion_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.import",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/domain/document/services/document_import_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.property",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/domain/document/services/document_property_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.thumbnail",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/domain/document/services/document_thumbnail_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.ai",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/domain/document/services/document_ai_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.vocabulary",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/domain/document/services/document_vocabulary_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.files",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/data/document/datasources/filesystem/document_file_system_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.files",
+      "relation": "reads-from",
+      "to": "infra.files",
+      "sources": [
+        "backend/internal/data/document/datasources/filesystem/document_file_system_data_source.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.files",
+      "relation": "writes-to",
+      "to": "infra.files",
+      "sources": [
+        "backend/internal/data/document/datasources/filesystem/document_file_system_data_source.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.processor",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/data/document/datasources/processor/remote_document_processor_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.processor",
+      "relation": "calls-api",
+      "to": "processor.api",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/remote_document_processor_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.provider",
+      "relation": "exposes-api",
+      "to": "backend.document.provider.api",
+      "sources": [
+        "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.wiring",
+      "relation": "depends-on",
+      "to": "backend.document.inference",
+      "sources": [
+        "backend/internal/bootstrap/document/document_container.go",
+        "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.inference",
+      "relation": "calls-api",
+      "to": "backend.document.provider.api",
+      "sources": [
+        "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

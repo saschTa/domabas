@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "extends": "frontend",
+  "node": {
+    "id": "frontend.document",
+    "kind": "domain",
+    "label": "Document library and uploads",
+    "sources": [
+      "frontend/lib/domain/document/models/document.dart",
+      "frontend/lib/presentation/document/cubits/documents_cubit.dart",
+      "frontend/lib/data/document/repos/remote_document_repository.dart"
+    ],
+    "children": [
+      {
+        "id": "frontend.document.state",
+        "kind": "type",
+        "label": "DocumentsCubit",
+        "sources": [
+          "frontend/lib/presentation/document/cubits/documents_cubit.dart"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.document.port",
+        "kind": "type",
+        "label": "DocumentRepository",
+        "sources": [
+          "frontend/lib/domain/document/interfaces/document_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.document.state",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.document.model",
+        "kind": "type",
+        "label": "Document",
+        "sources": [
+          "frontend/lib/domain/document/models/document.dart"
+        ],
+        "children": [
+          {
+            "id": "frontend.document.model.id",
+            "kind": "field",
+            "label": "id",
+            "sources": [
+              "frontend/lib/domain/document/models/document.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.document.model.title",
+            "kind": "field",
+            "label": "title",
+            "sources": [
+              "frontend/lib/domain/document/models/document.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "frontend.document.model.tags",
+            "kind": "field",
+            "label": "tags",
+            "sources": [
+              "frontend/lib/domain/document/models/document.dart"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ],
+        "place": {
+          "anchor": "frontend.document.port",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.document.repository",
+        "kind": "type",
+        "label": "RemoteDocumentRepository",
+        "sources": [
+          "frontend/lib/data/document/repos/remote_document_repository.dart"
+        ],
+        "place": {
+          "anchor": "frontend.document.port",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.document.source",
+        "kind": "type",
+        "label": "DocumentRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/document/datasources/document_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.document.repository",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.document.upload",
+        "kind": "type",
+        "label": "DocumentUploadRemoteDataSource",
+        "sources": [
+          "frontend/lib/data/document/datasources/document_upload_remote_data_source.dart"
+        ],
+        "place": {
+          "anchor": "frontend.document.source",
+          "side": "below"
+        },
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    }
+  },
+  "edges": [
+    {
+      "from": "frontend.document.state",
+      "relation": "imports",
+      "to": "frontend.document.port",
+      "sources": [
+        "frontend/lib/presentation/document/cubits/documents_cubit.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.document.repository",
+      "relation": "imports",
+      "to": "frontend.document.port",
+      "sources": [
+        "frontend/lib/data/document/repos/remote_document_repository.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.document.repository",
+      "relation": "calls",
+      "to": "frontend.document.source",
+      "sources": [
+        "frontend/lib/data/document/repos/remote_document_repository.dart",
+        "frontend/lib/data/document/datasources/document_remote_data_source.dart",
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.document.repository",
+      "sources": [
+        "frontend/lib/app/app_dependencies.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.document.source",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/document/datasources/document_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.app",
+      "relation": "imports",
+      "to": "frontend.document.state",
+      "sources": [
+        "frontend/lib/app/account_workspace.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.document.upload",
+      "relation": "imports",
+      "to": "frontend.client",
+      "sources": [
+        "frontend/lib/data/document/datasources/document_upload_remote_data_source.dart"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

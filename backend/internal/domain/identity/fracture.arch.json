@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.identity",
+    "kind": "domain",
+    "label": "Authentication, libraries and permissions",
+    "sources": [
+      "backend/internal/bootstrap/identity/identity_container.go",
+      "backend/internal/domain/identity/models/identity.model.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "children": [
+      {
+        "id": "backend.identity.model",
+        "kind": "type",
+        "label": "IdentityPrincipal",
+        "sources": [
+          "backend/internal/domain/identity/models/identity.model.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.identity.model.userid",
+            "kind": "field",
+            "label": "UserID",
+            "sources": [
+              "backend/internal/domain/identity/models/identity.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.identity.model.accountid",
+            "kind": "field",
+            "label": "AccountID",
+            "sources": [
+              "backend/internal/domain/identity/models/identity.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.identity.model.claims",
+            "kind": "field",
+            "label": "Claims",
+            "sources": [
+              "backend/internal/domain/identity/models/identity.model.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.identity.wiring",
+        "kind": "module",
+        "label": "Identity construction",
+        "sources": [
+          "backend/internal/bootstrap/identity/identity_container.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.identity.http",
+        "kind": "module",
+        "label": "Identity routes and handlers",
+        "sources": [
+          "backend/internal/presentation/identity/routes/identity_routes.go",
+          "backend/internal/presentation/identity/handlers/identity_handler.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.identity.service",
+        "kind": "code",
+        "label": "IdentityService",
+        "sources": [
+          "backend/internal/domain/identity/services/identity_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.identity.repository",
+        "kind": "code",
+        "label": "IdentityRepository",
+        "sources": [
+          "backend/internal/data/identity/repos/identity_repository.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.identity.sql",
+        "kind": "module",
+        "label": "Identity persistence",
+        "sources": [
+          "backend/internal/data/identity/datasources/identity.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.identity.passwords",
+        "kind": "code",
+        "label": "Argon2 password verification",
+        "sources": [
+          "backend/internal/data/identity/security/argon2_identity_passwords.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.identity.policy",
+        "kind": "code",
+        "label": "Casbin permission evaluator",
+        "sources": [
+          "backend/internal/data/identity/security/casbin_identity_authorizer.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.identity.activity",
+        "kind": "code",
+        "label": "IdentityActivityService",
+        "sources": [
+          "backend/internal/domain/identity/services/identity_activity_service.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.identity.wiring",
+      "relation": "imports",
+      "to": "backend.identity.service",
+      "sources": [
+        "backend/internal/bootstrap/identity/identity_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.wiring",
+      "relation": "imports",
+      "to": "backend.identity.repository",
+      "sources": [
+        "backend/internal/bootstrap/identity/identity_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.http",
+      "relation": "depends-on",
+      "to": "contract.http",
+      "sources": [
+        "backend/internal/presentation/identity/routes/identity_routes.go",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.service",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/identity/identity_container.go",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.http",
+      "relation": "calls",
+      "to": "backend.identity.service",
+      "sources": [
+        "backend/internal/presentation/identity/handlers/identity_handler.go",
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/bootstrap/identity/identity_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.service",
+      "relation": "calls",
+      "to": "backend.identity.repository",
+      "sources": [
+        "backend/internal/domain/identity/services/identity_service.go",
+        "backend/internal/bootstrap/identity/identity_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.repository",
+      "relation": "calls",
+      "to": "backend.identity.sql",
+      "sources": [
+        "backend/internal/data/identity/repos/identity_repository.go",
+        "backend/internal/bootstrap/identity/identity_container.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.sql",
+      "relation": "reads-from",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/identity/datasources/identity.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.sql",
+      "relation": "writes-to",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/identity/datasources/identity.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.wiring",
+      "relation": "depends-on",
+      "to": "backend.identity.passwords",
+      "sources": [
+        "backend/internal/bootstrap/identity/identity_container.go",
+        "backend/internal/data/identity/security/argon2_identity_passwords.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.wiring",
+      "relation": "depends-on",
+      "to": "backend.identity.policy",
+      "sources": [
+        "backend/internal/bootstrap/identity/identity_container.go",
+        "backend/internal/data/identity/security/casbin_identity_authorizer.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.identity.wiring",
+      "relation": "depends-on",
+      "to": "backend.identity.activity",
+      "sources": [
+        "backend/internal/bootstrap/identity/identity_container.go",
+        "backend/internal/domain/identity/services/identity_activity_service.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

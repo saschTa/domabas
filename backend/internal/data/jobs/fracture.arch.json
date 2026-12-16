@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "extends": "backend",
+  "node": {
+    "id": "backend.jobs",
+    "kind": "domain",
+    "label": "Native job execution",
+    "sources": [
+      "backend/internal/data/jobs/native_executor.go",
+      "backend/internal/bootstrap/native_pipelines.go"
+    ],
+    "work": {
+      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+      "change": "add",
+      "status": "done"
+    },
+    "place": {
+      "anchor": "backend.scheduler",
+      "side": "below"
+    },
+    "children": [
+      {
+        "id": "backend.jobs.executor",
+        "kind": "type",
+        "label": "NativeExecutor",
+        "description": "A dedicated PostgreSQL session holds the advisory lock for one schema. Loss of leadership cancels work.",
+        "sources": [
+          "backend/internal/data/jobs/native_executor.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.jobs.execution",
+        "kind": "type",
+        "label": "NativeExecution",
+        "sources": [
+          "backend/internal/data/jobs/native_executor.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        },
+        "children": [
+          {
+            "id": "backend.jobs.execution.id",
+            "kind": "field",
+            "label": "ID",
+            "sources": [
+              "backend/internal/data/jobs/native_executor.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.jobs.execution.runid",
+            "kind": "field",
+            "label": "RunID",
+            "sources": [
+              "backend/internal/data/jobs/native_executor.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.jobs.execution.outcome",
+            "kind": "field",
+            "label": "Outcome",
+            "sources": [
+              "backend/internal/data/jobs/native_executor.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.jobs.execution.next",
+            "kind": "field",
+            "label": "Next",
+            "sources": [
+              "backend/internal/data/jobs/native_executor.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          },
+          {
+            "id": "backend.jobs.execution.attempts",
+            "kind": "field",
+            "label": "Attempts",
+            "sources": [
+              "backend/internal/data/jobs/native_executor.go"
+            ],
+            "work": {
+              "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+              "change": "add",
+              "status": "done"
+            }
+          }
+        ]
+      },
+      {
+        "id": "backend.jobs.poll",
+        "kind": "code",
+        "label": "Poll ledgers, claim jobs and dispatch steps",
+        "sources": [
+          "backend/internal/bootstrap/native_pipelines.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.jobs.permit",
+        "kind": "module",
+        "label": "Inference permit propagation",
+        "sources": [
+          "backend/internal/data/jobs/inference_permit.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.jobs.outbox",
+        "kind": "queue",
+        "label": "PostgreSQL document outbox",
+        "sources": [
+          "backend/internal/bootstrap/native_pipelines.go",
+          "docs/arch/backend/document-ingestion.md",
+          "backend/internal/data/document/datasources/document_ingestion_outbox.go"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "backend.jobs.ledger",
+        "kind": "datastore",
+        "label": "Execution checkpoints and branches",
+        "sources": [
+          "backend/internal/data/jobs/native_executor.go",
+          "backend/internal/data/postgres/migrations/041_native_pipeline_resources.sql"
+        ],
+        "work": {
+          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "change": "add",
+          "status": "done"
+        }
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "backend.jobs.executor",
+      "relation": "runs-in",
+      "to": "infra.backend",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/Dockerfile",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.executor",
+      "relation": "calls",
+      "to": "backend.jobs.poll",
+      "sources": [
+        "backend/internal/bootstrap/backend_app.go",
+        "backend/internal/data/jobs/native_executor.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.executor",
+      "relation": "reads-from",
+      "to": "backend.jobs.ledger",
+      "sources": [
+        "backend/internal/data/jobs/native_executor.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.executor",
+      "relation": "writes-to",
+      "to": "backend.jobs.ledger",
+      "sources": [
+        "backend/internal/data/jobs/native_executor.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.ledger",
+      "relation": "depends-on",
+      "to": "infra.db",
+      "sources": [
+        "backend/internal/data/jobs/native_executor.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "receives-from",
+      "to": "backend.jobs.outbox",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.outbox",
+      "relation": "depends-on",
+      "to": "infra.db",
+      "sources": [
+        "architecture.md",
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.document.ingestion",
+      "relation": "sends-to",
+      "to": "backend.jobs.outbox",
+      "sources": [
+        "docs/arch/backend/document-ingestion.md",
+        "architecture.md"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs",
+      "relation": "uses-domain",
+      "to": "backend.document",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs",
+      "relation": "uses-domain",
+      "to": "backend.invoice",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs",
+      "relation": "uses-domain",
+      "to": "backend.chat",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs",
+      "relation": "uses-domain",
+      "to": "backend.paperless",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs",
+      "relation": "uses-domain",
+      "to": "backend.email",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs",
+      "relation": "uses-domain",
+      "to": "backend.scheduler",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.document.ingestion",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.document.ai",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.email.polling",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.paperless.service",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.chat.execution",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.invoice.service",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.jobs.permit",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.document.property",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.jobs.poll",
+      "relation": "calls",
+      "to": "backend.document.thumbnail",
+      "sources": [
+        "backend/internal/bootstrap/native_pipelines.go"
+      ],
+      "work": {
+        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    }
+  ]
+}

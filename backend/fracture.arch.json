@@ -11,28 +11,33 @@
       "backend/go.mod"
     ],
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "children": [
       {
         "id": "backend.server",
         "kind": "code",
-        "label": "Go HTTP server",
+        "label": "Go API and embedded workers",
         "sources": [
           "backend/cmd/server/main.go",
-          "backend/Dockerfile"
+          "backend/Dockerfile",
+          "compose.yaml",
+          "backend/internal/bootstrap/backend_app.go",
+          "backend/internal/bootstrap/native_pipelines.go"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
         },
         "place": {
           "anchor": "backend.identity",
           "side": "left"
-        }
+        },
+        "role": "application",
+        "description": "The server migrates PostgreSQL, starts the job executor and serves HTTP and WebSockets. Shutdown drains activities before closing shared connections."
       },
       {
         "id": "backend.bootstrap",
@@ -126,10 +131,11 @@
           "backend/cmd/migrate/main.go"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "migration"
       },
       {
         "id": "backend.bootstrap-admin",
@@ -139,10 +145,11 @@
           "backend/cmd/bootstrap-admin/main.go"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "setup"
       },
       {
         "id": "backend.adopt-legacy",
@@ -152,12 +159,15 @@
           "backend/cmd/adopt-legacy/main.go"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "migration"
       }
-    ]
+    ],
+    "role": "group",
+    "lifecycle": "production"
   },
   "edges": [
     {
@@ -194,11 +204,12 @@
       "to": "infra.backend",
       "sources": [
         "backend/Dockerfile",
-        "compose.yaml"
+        "compose.yaml",
+        "backend/cmd/server/main.go"
       ],
       "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "modify",
         "status": "done"
       }
     },
@@ -447,6 +458,58 @@
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.bootstrap-admin",
+      "relation": "calls",
+      "to": "backend.postgres.migrate",
+      "sources": [
+        "backend/cmd/bootstrap-admin/main.go"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.migrate",
+      "relation": "calls",
+      "to": "backend.postgres.migrate",
+      "sources": [
+        "backend/cmd/migrate/main.go"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.adopt-legacy",
+      "relation": "calls",
+      "to": "backend.postgres.migrate",
+      "sources": [
+        "backend/cmd/adopt-legacy/main.go"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.adopt-legacy",
+      "relation": "calls",
+      "to": "backend.document.sql",
+      "sources": [
+        "backend/cmd/adopt-legacy/main.go"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
         "change": "add",
         "status": "done"
       }

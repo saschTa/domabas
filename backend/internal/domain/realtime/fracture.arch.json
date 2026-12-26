@@ -10,8 +10,8 @@
       "backend/internal/domain/realtime/models/realtime.model.go"
     ],
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "place": {
@@ -139,7 +139,8 @@
           "status": "done"
         }
       }
-    ]
+    ],
+    "role": "group"
   },
   "edges": [
     {
@@ -189,21 +190,6 @@
       "sources": [
         "backend/internal/presentation/realtime/routes/realtime_routes.go",
         "contracts/backend/openapi.yaml"
-      ],
-      "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
-        "status": "done"
-      }
-    },
-    {
-      "from": "backend.realtime.service",
-      "relation": "runs-in",
-      "to": "infra.backend",
-      "sources": [
-        "backend/internal/bootstrap/backend_app.go",
-        "backend/internal/bootstrap/realtime/realtime_container.go",
-        "compose.yaml"
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",

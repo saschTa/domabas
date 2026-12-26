@@ -10,8 +10,8 @@
       "backend/internal/domain/chat/models/chat.model.go"
     ],
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "place": {
@@ -152,7 +152,8 @@
           "status": "done"
         }
       }
-    ]
+    ],
+    "role": "group"
   },
   "edges": [
     {
@@ -216,21 +217,6 @@
       "sources": [
         "backend/internal/presentation/chat/routes/chat_routes.go",
         "contracts/backend/openapi.yaml"
-      ],
-      "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
-        "status": "done"
-      }
-    },
-    {
-      "from": "backend.chat.service",
-      "relation": "runs-in",
-      "to": "infra.backend",
-      "sources": [
-        "backend/internal/bootstrap/backend_app.go",
-        "backend/internal/bootstrap/chat/chat_container.go",
-        "compose.yaml"
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
@@ -340,11 +326,12 @@
       "relation": "calls-api",
       "to": "backend.document.provider.api",
       "sources": [
-        "backend/internal/data/chat/datasources/provider/chat_provider_data_source.go"
+        "backend/internal/data/chat/datasources/provider/chat_provider_data_source.go",
+        "docs/arch/backend/ai-chat.md"
       ],
       "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "modify",
         "status": "done"
       }
     },
@@ -358,6 +345,20 @@
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "backend.chat",
+      "relation": "uses-domain",
+      "to": "backend.document",
+      "sources": [
+        "backend/internal/data/chat/datasources/chat_tools.go",
+        "docs/arch/backend/ai-chat.md"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
         "change": "add",
         "status": "done"
       }

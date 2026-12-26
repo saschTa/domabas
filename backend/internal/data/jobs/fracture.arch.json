@@ -10,8 +10,8 @@
       "backend/internal/bootstrap/native_pipelines.go"
     ],
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "place": {
@@ -23,13 +23,14 @@
         "id": "backend.jobs.executor",
         "kind": "type",
         "label": "NativeExecutor",
-        "description": "A dedicated PostgreSQL session holds the advisory lock for one schema. Loss of leadership cancels work.",
+        "description": "The API process elects an active executor with a PostgreSQL advisory lock. It polls durable jobs and dispatches work within capacity limits.",
         "sources": [
-          "backend/internal/data/jobs/native_executor.go"
+          "backend/internal/data/jobs/native_executor.go",
+          "backend/internal/bootstrap/backend_app.go"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
         }
       },
@@ -168,24 +169,10 @@
           "status": "done"
         }
       }
-    ]
+    ],
+    "role": "group"
   },
   "edges": [
-    {
-      "from": "backend.jobs.executor",
-      "relation": "runs-in",
-      "to": "infra.backend",
-      "sources": [
-        "backend/internal/bootstrap/backend_app.go",
-        "backend/Dockerfile",
-        "compose.yaml"
-      ],
-      "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
-        "status": "done"
-      }
-    },
     {
       "from": "backend.jobs.executor",
       "relation": "calls",

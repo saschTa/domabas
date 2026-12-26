@@ -113,10 +113,11 @@
       "side": "left"
     },
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
-    }
+    },
+    "role": "group"
   },
   "edges": [
     {
@@ -195,6 +196,20 @@
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.server.source",
+      "relation": "calls-api",
+      "to": "contract.probes",
+      "sources": [
+        "frontend/lib/data/server/datasources/readiness_server_data_source.dart",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
         "change": "add",
         "status": "done"
       }

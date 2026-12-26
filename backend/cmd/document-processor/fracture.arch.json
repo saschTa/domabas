@@ -10,8 +10,8 @@
       "backend/internal/bootstrap/document/document_processor_container.go"
     ],
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "place": {
@@ -22,15 +22,21 @@
       {
         "id": "processor.server",
         "kind": "code",
-        "label": "Processor HTTP server and worker entry point",
+        "label": "Document processing API",
         "sources": [
-          "backend/cmd/document-processor/main.go"
+          "backend/cmd/document-processor/main.go",
+          "compose.yaml",
+          "infra/document-processor/Dockerfile",
+          "backend/internal/bootstrap/document/document_processor_container.go",
+          "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "role": "application",
+        "description": "The private Go server checks OCR assets and the embedding model before serving requests. Extraction, thumbnail rendering and unlocking start short-lived copies of the executable in worker mode."
       },
       {
         "id": "processor.api",
@@ -137,14 +143,16 @@
       {
         "id": "processor.worker",
         "kind": "code",
-        "label": "Extraction subprocess",
+        "label": "Per-request extraction, thumbnail or unlock subprocess",
         "sources": [
           "backend/cmd/document-processor/main.go",
-          "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go"
+          "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
+          "backend/internal/data/document/datasources/processor/document_thumbnail_transport.go",
+          "backend/internal/data/document/datasources/processor/document_unlock.go"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
         },
         "place": {
@@ -220,8 +228,28 @@
           "anchor": "processor.local",
           "side": "right"
         }
+      },
+      {
+        "id": "processor.tessdata",
+        "kind": "external",
+        "label": "Pinned Tesseract language data on cache miss",
+        "sources": [
+          "backend/internal/data/document/datasources/processor/document_pins.go",
+          "backend/internal/data/document/datasources/processor/document_cache.go"
+        ],
+        "place": {
+          "anchor": "processor.local",
+          "side": "left"
+        },
+        "work": {
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "add",
+          "status": "done"
+        }
       }
-    ]
+    ],
+    "role": "group",
+    "lifecycle": "production"
   },
   "edges": [
     {
@@ -245,11 +273,12 @@
       "to": "infra.processor",
       "sources": [
         "backend/cmd/document-processor/main.go",
-        "infra/document-processor/Dockerfile"
+        "infra/document-processor/Dockerfile",
+        "compose.yaml"
       ],
       "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "modify",
         "status": "done"
       }
     },
@@ -273,20 +302,6 @@
       "sources": [
         "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
         "backend/cmd/document-processor/main.go"
-      ],
-      "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
-        "status": "done"
-      }
-    },
-    {
-      "from": "processor.worker",
-      "relation": "runs-in",
-      "to": "infra.processor",
-      "sources": [
-        "backend/internal/data/document/datasources/processor/local_document_processor_data_source.go",
-        "infra/document-processor/Dockerfile"
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
@@ -385,6 +400,20 @@
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "processor.local",
+      "relation": "depends-on",
+      "to": "processor.tessdata",
+      "sources": [
+        "backend/internal/data/document/datasources/processor/document_pins.go",
+        "backend/internal/data/document/datasources/processor/document_cache.go"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
         "change": "add",
         "status": "done"
       }

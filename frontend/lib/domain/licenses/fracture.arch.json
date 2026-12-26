@@ -139,10 +139,11 @@
       "side": "left"
     },
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
-    }
+    },
+    "role": "group"
   },
   "edges": [
     {

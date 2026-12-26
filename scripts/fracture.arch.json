@@ -11,8 +11,8 @@
       "scripts/README.md"
     ],
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "place": {
@@ -55,10 +55,11 @@
           ".github/workflows/ci.yml"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "ci"
       },
       {
         "id": "tooling.shared",
@@ -94,10 +95,11 @@
           "scripts/generation/generate-client.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "build"
       },
       {
         "id": "tooling.jet",
@@ -107,10 +109,11 @@
           "scripts/generation/generate-database.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "build"
       },
       {
         "id": "tooling.tests",
@@ -120,10 +123,11 @@
           "scripts/testing/e2e.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "test"
       },
       {
         "id": "tooling.database",
@@ -133,10 +137,11 @@
           "scripts/testing/backend-database-tests.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "test"
       },
       {
         "id": "tooling.smoke",
@@ -146,10 +151,11 @@
           "scripts/testing/compose-smoke.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "test"
       },
       {
         "id": "tooling.select",
@@ -159,10 +165,11 @@
           "scripts/ci/select-suites.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "ci"
       },
       {
         "id": "tooling.release",
@@ -172,10 +179,11 @@
           "scripts/release/release.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "build"
       },
       {
         "id": "tooling.security",
@@ -185,10 +193,11 @@
           "scripts/security/scan-dependencies.ts"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "ci"
       },
       {
         "id": "tooling.diagnostics",
@@ -225,12 +234,15 @@
           "contracts/backend/oapi-codegen.yaml"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "build"
       }
-    ]
+    ],
+    "role": "group",
+    "lifecycle": "development"
   },
   "edges": [
     {

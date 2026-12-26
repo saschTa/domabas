@@ -175,10 +175,11 @@
           "side": "above"
         },
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "lifecycle": "development"
       },
       {
         "id": "frontend.browser",
@@ -187,33 +188,120 @@
         "sources": [
           "frontend/lib/main.dart",
           "frontend/lib/app/http_client_browser.dart",
-          "docs/arch/frontend/index.md"
+          "docs/arch/frontend/index.md",
+          "frontend/web/index.html"
         ],
         "place": {
           "anchor": "frontend.app",
           "side": "above"
         },
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "role": "runtime"
       },
       {
         "id": "frontend.native",
         "kind": "runtime",
-        "label": "Android, iOS, Linux, macOS and Windows",
+        "label": "Flutter native engine",
         "sources": [
           "frontend/lib/main.dart",
           "frontend/lib/app/http_client_native.dart",
-          "docs/arch/frontend/index.md"
+          "docs/arch/frontend/index.md",
+          "docs/arch/frontend/platforms.md"
         ],
         "place": {
           "anchor": "frontend.browser",
           "side": "right"
         },
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
+          "status": "done"
+        },
+        "role": "runtime"
+      },
+      {
+        "id": "frontend.device",
+        "kind": "runtime",
+        "label": "Client device",
+        "role": "host",
+        "sources": [
+          "docs/arch/frontend/platforms.md",
+          "architecture.md"
+        ],
+        "place": {
+          "anchor": "frontend.browser",
+          "side": "above"
+        },
+        "work": {
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.web-app",
+        "kind": "code",
+        "label": "Flutter web app",
+        "role": "application",
+        "description": "The browser loads the release bundle and resolves the API from the page origin.",
+        "sources": [
+          "frontend/lib/main.dart",
+          "frontend/web/index.html",
+          "frontend/Dockerfile",
+          "frontend/lib/app/app_dependencies.dart",
+          "docs/arch/frontend/platforms.md"
+        ],
+        "place": {
+          "anchor": "frontend.browser",
+          "side": "left"
+        },
+        "work": {
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.native-app",
+        "kind": "code",
+        "label": "Flutter native app",
+        "role": "application",
+        "description": "Restores the selected server before opening a session. Releases package Android and macOS. The source also targets iOS, Windows and Linux.",
+        "sources": [
+          "frontend/lib/main.dart",
+          "frontend/lib/app/native_server_app.dart",
+          "docs/arch/frontend/platforms.md",
+          "scripts/release/build-native.ts",
+          ".github/workflows/ci.yml"
+        ],
+        "place": {
+          "anchor": "frontend.native",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "add",
+          "status": "done"
+        }
+      },
+      {
+        "id": "frontend.share",
+        "kind": "module",
+        "label": "iOS Share Extension",
+        "sources": [
+          "frontend/ios/ShareExtension/ShareHTTPClient.swift",
+          "docs/arch/frontend/mobile-sharing.md"
+        ],
+        "place": {
+          "anchor": "frontend.native-app",
+          "side": "below"
+        },
+        "work": {
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
           "change": "add",
           "status": "done"
         }
@@ -224,10 +312,12 @@
       "side": "left"
     },
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
-    }
+    },
+    "role": "group",
+    "lifecycle": "production"
   },
   "edges": [
     {
@@ -265,34 +355,6 @@
         "frontend/packages/domabas_api/lib/api_client.dart",
         "docs/arch/frontend/index.md",
         "contracts/backend/openapi.yaml"
-      ],
-      "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
-        "status": "done"
-      }
-    },
-    {
-      "from": "frontend.app",
-      "relation": "runs-in",
-      "to": "frontend.browser",
-      "sources": [
-        "frontend/lib/main.dart",
-        "docs/arch/frontend/index.md"
-      ],
-      "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
-        "status": "done"
-      }
-    },
-    {
-      "from": "frontend.app",
-      "relation": "runs-in",
-      "to": "frontend.native",
-      "sources": [
-        "frontend/lib/main.dart",
-        "docs/arch/frontend/index.md"
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
@@ -362,6 +424,121 @@
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.web-app",
+      "relation": "runs-in",
+      "to": "frontend.browser",
+      "sources": [
+        "frontend/lib/main.dart",
+        "frontend/web/index.html",
+        "docs/arch/frontend/platforms.md"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.browser",
+      "relation": "runs-in",
+      "to": "frontend.device",
+      "sources": [
+        "docs/arch/frontend/platforms.md",
+        "frontend/lib/main.dart"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.web-app",
+      "relation": "imports",
+      "to": "frontend.app",
+      "sources": [
+        "frontend/lib/main.dart",
+        "frontend/web/index.html"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.native-app",
+      "relation": "runs-in",
+      "to": "frontend.native",
+      "sources": [
+        "frontend/lib/main.dart",
+        "frontend/lib/app/native_server_app.dart",
+        "docs/arch/frontend/platforms.md"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.native",
+      "relation": "runs-in",
+      "to": "frontend.device",
+      "sources": [
+        "docs/arch/frontend/platforms.md",
+        "frontend/lib/main.dart"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.native-app",
+      "relation": "imports",
+      "to": "frontend.app",
+      "sources": [
+        "frontend/lib/main.dart",
+        "frontend/lib/app/native_server_app.dart"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.web-app",
+      "relation": "depends-on",
+      "to": "infra.assets",
+      "sources": [
+        "frontend/Dockerfile",
+        "frontend/web/index.html",
+        "infra/nginx/default.conf"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "frontend.share",
+      "relation": "calls-api",
+      "to": "contract.http",
+      "sources": [
+        "frontend/ios/ShareExtension/ShareHTTPClient.swift",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
         "change": "add",
         "status": "done"
       }

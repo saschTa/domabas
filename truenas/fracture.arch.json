@@ -4,19 +4,20 @@
   "node": {
     "id": "infra.nas",
     "kind": "infrastructure",
-    "label": "TrueNAS deployment templates",
+    "label": "TrueNAS host (optional)",
     "sources": [
       "truenas/README.md",
       "truenas/compose.cpu.yaml",
-      "truenas/compose.vulkan.yaml"
+      "truenas/compose.vulkan.yaml",
+      "scripts/release/release.ts"
     ],
     "place": {
       "anchor": "infra",
       "side": "right"
     },
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "children": [
@@ -64,12 +65,35 @@
           "side": "below"
         },
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
+          "status": "done"
+        },
+        "role": "storage"
+      },
+      {
+        "id": "infra.storage-init",
+        "kind": "code",
+        "label": "Prepare TrueNAS dataset directories",
+        "lifecycle": "setup",
+        "sources": [
+          "truenas/compose.cpu.yaml",
+          "truenas/compose.vulkan.yaml"
+        ],
+        "place": {
+          "anchor": "infra.dataset",
+          "side": "right"
+        },
+        "work": {
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
           "change": "add",
           "status": "done"
         }
       }
-    ]
+    ],
+    "lifecycle": "production",
+    "description": "Alternative Compose templates for the same deployment. CPU and Vulkan variants use bind-backed subpaths on a pre-existing dataset.",
+    "role": "foundation"
   },
   "edges": [
     {
@@ -94,6 +118,35 @@
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.storage-init",
+      "relation": "depends-on",
+      "to": "infra.dataset",
+      "sources": [
+        "truenas/compose.cpu.yaml",
+        "truenas/compose.vulkan.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.dataset",
+      "relation": "hosted-on",
+      "to": "infra.nas",
+      "sources": [
+        "truenas/README.md",
+        "truenas/compose.cpu.yaml",
+        "truenas/compose.vulkan.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
         "change": "add",
         "status": "done"
       }

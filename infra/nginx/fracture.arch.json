@@ -4,7 +4,7 @@
   "node": {
     "id": "infra.web",
     "kind": "runtime",
-    "label": "nginx web server",
+    "label": "nginx",
     "sources": [
       "compose.yaml",
       "infra/nginx/default.conf",
@@ -15,23 +15,27 @@
       "side": "left"
     },
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "children": [
       {
         "id": "infra.proxy",
         "kind": "module",
-        "label": "HTTP and WebSocket reverse proxy",
+        "label": "Web gateway",
         "sources": [
-          "infra/nginx/default.conf"
+          "infra/nginx/default.conf",
+          "frontend/Dockerfile",
+          "compose.yaml"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
-        }
+        },
+        "role": "application",
+        "description": "Serves the Flutter bundle and forwards API calls, WebSocket upgrades and health probes to the Go server."
       },
       {
         "id": "infra.assets",
@@ -50,7 +54,8 @@
           "status": "done"
         }
       }
-    ]
+    ],
+    "role": "runtime"
   },
   "edges": [
     {
@@ -73,10 +78,81 @@
       "to": "infra.web",
       "sources": [
         "infra/nginx/default.conf",
+        "frontend/Dockerfile",
+        "compose.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "modify",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.web",
+      "relation": "runs-in",
+      "to": "infra.docker",
+      "sources": [
+        "compose.yaml",
         "frontend/Dockerfile"
       ],
       "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.proxy",
+      "relation": "depends-on",
+      "to": "infra.assets",
+      "sources": [
+        "infra/nginx/default.conf",
+        "frontend/Dockerfile"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.proxy",
+      "relation": "calls-api",
+      "to": "contract.http",
+      "sources": [
+        "infra/nginx/default.conf",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.proxy",
+      "relation": "calls-api",
+      "to": "contract.live",
+      "sources": [
+        "infra/nginx/default.conf",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+        "change": "add",
+        "status": "done"
+      }
+    },
+    {
+      "from": "infra.proxy",
+      "relation": "calls-api",
+      "to": "contract.probes",
+      "sources": [
+        "infra/nginx/default.conf",
+        "contracts/backend/openapi.yaml"
+      ],
+      "work": {
+        "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
         "change": "add",
         "status": "done"
       }

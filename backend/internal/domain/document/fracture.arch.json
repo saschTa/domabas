@@ -10,8 +10,8 @@
       "backend/internal/domain/document/models/document.model.go"
     ],
     "work": {
-      "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-      "change": "add",
+      "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+      "change": "modify",
       "status": "done"
     },
     "place": {
@@ -246,13 +246,15 @@
       {
         "id": "backend.document.provider",
         "kind": "external",
-        "label": "Configured AI provider",
+        "label": "External OpenAI-compatible endpoints",
         "sources": [
-          "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go"
+          "backend/internal/data/document/datasources/llm/document_property_remote_data_source.go",
+          "docs/arch/backend/ai-chat.md",
+          "architecture.md"
         ],
         "work": {
-          "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-          "change": "add",
+          "attemptId": "ba53f8d9-de23-443f-a325-38f0644846d1",
+          "change": "modify",
           "status": "done"
         },
         "children": [
@@ -269,7 +271,8 @@
               "status": "done"
             }
           }
-        ]
+        ],
+        "description": "Administrators configure chat and document AI separately. Either can remain disabled."
       },
       {
         "id": "backend.document.inference",
@@ -284,7 +287,8 @@
           "status": "done"
         }
       }
-    ]
+    ],
+    "role": "group"
   },
   "edges": [
     {
@@ -348,21 +352,6 @@
       "sources": [
         "backend/internal/presentation/document/routes/document_routes.go",
         "contracts/backend/openapi.yaml"
-      ],
-      "work": {
-        "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
-        "change": "add",
-        "status": "done"
-      }
-    },
-    {
-      "from": "backend.document.service",
-      "relation": "runs-in",
-      "to": "infra.backend",
-      "sources": [
-        "backend/internal/bootstrap/backend_app.go",
-        "backend/internal/bootstrap/document/document_container.go",
-        "compose.yaml"
       ],
       "work": {
         "attemptId": "0f21dc04-ed91-4987-81e2-30679bb11b51",
